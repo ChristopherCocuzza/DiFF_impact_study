@@ -80,7 +80,7 @@ def gen_xf(wdir,Q2):
     XF={}
     cnt=0
     for par in replicas:
-        core.mod_conf(istep,core.get_replicas(wdir)[cnt])   
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])   
         cnt+=1
         lprint('%d/%d'%(cnt,len(replicas)))
 
