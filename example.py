@@ -109,6 +109,10 @@ conf['datasets']['dihadron_sidis']['norm'][2110]={'value':    1.00000e+00,'fixed
 conf['datasets']['dihadron_sidis']['norm'][2111]={'value':    1.00000e+00,'fixed':2110,'min':0.5,'max':1.5}
 conf['datasets']['dihadron_sidis']['norm'][2112]={'value':    1.00000e+00,'fixed':2110,'min':0.5,'max':1.5}
 
+conf['datasets']['dihadron_sidis']['norm'][2113]={'value':    1.00000e+00,'fixed':False,'min':0.5,'max':1.5}
+conf['datasets']['dihadron_sidis']['norm'][2114]={'value':    1.00000e+00,'fixed':2113,'min':0.5,'max':1.5}
+conf['datasets']['dihadron_sidis']['norm'][2115]={'value':    1.00000e+00,'fixed':2113,'min':0.5,'max':1.5}
+
 
 ##--pp dihadron (pi+,pi-)
 conf['datasets']['dihadron_pp']={}
