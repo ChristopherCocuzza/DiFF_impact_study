@@ -1,0 +1,83 @@
+JAM FITTER
+count = 1177
+elapsed time(mins)=14.190556
+shifts  = 1
+npts    = 783
+chi2    = 326.317306
+rchi2   = 0.000000
+nchi2   = 0.000000
+chi2tot = 326.317306
+dchi2(iter)  = 0.000000
+dchi2(local) = -inf
+
+reaction: dihadron_sia; Q20: 1
+filters: gamma<0.7
+filters: gamma_belle<0.7
+filters: M>0.495 or M<0.485
+filters: M>1.875 or M<1.865
+filters: M<2.00
+filters: z>0.25
+filters: gamma1<0.7
+filters: gamma2<0.7
+filters: M1>0.495 or M1<0.485
+filters: M2>0.495 or M2<0.485
+filters: M1>1.875 or M1<1.865
+filters: M2>1.875 or M2<1.865
+filters: z1>0.25
+filters: z2>0.25
+filters: M1<2.00
+filters: M2<2.00
+    idx tar                  col  npts       chi2  chi2/npts      rchi2      nchi2
+   2000   -                BELLE    55     114.55       2.08       0.00       0.00
+   2001   -                BELLE    64     100.20       1.57       0.00       0.00
+   2002   -                BELLE    64      65.24       1.02       0.00       0.00
+chi2 from D1 positivity: 5.66958
+chi2 from H1 positivity: 40.66125
+1 tdiffpippim   u 0.28 N1  -1.29126e-01
+2 tdiffpippim   u 0.28 N2  -3.15925e-01
+3 tdiffpippim   u 0.28 a1  -8.05592e-01
+4 tdiffpippim   u 0.28 a2  -3.22226e-02
+5 tdiffpippim   u 0.28 b1   9.95416e+00
+6 tdiffpippim   u 0.28 b2   5.19833e+00
+7 tdiffpippim    u 0.5 N1  -1.92840e-02
+8 tdiffpippim    u 0.5 N2  -1.17043e-01
+9 tdiffpippim    u 0.5 a1  -5.73478e-01
+10 tdiffpippim    u 0.5 a2   3.55049e+00
+11 tdiffpippim    u 0.5 b1   9.24020e+00
+12 tdiffpippim    u 0.5 b2   6.65279e+00
+13 tdiffpippim    u 0.7 N1  -1.71661e-02
+14 tdiffpippim    u 0.7 N2  -3.46373e-01
+15 tdiffpippim    u 0.7 a1   2.59499e+00
+16 tdiffpippim    u 0.7 a2   1.38446e+00
+17 tdiffpippim    u 0.7 b1   5.58198e-01
+18 tdiffpippim    u 0.7 b2   4.05094e+00
+19 tdiffpippim   u 0.85 N1  -2.01028e-02
+20 tdiffpippim   u 0.85 N2  -2.12363e-01
+21 tdiffpippim   u 0.85 a1   5.00000e+00
+22 tdiffpippim   u 0.85 a2   5.00000e+00
+23 tdiffpippim   u 0.85 b1   1.00000e-02
+24 tdiffpippim   u 0.85 b2   5.31543e+00
+25 tdiffpippim    u 1.0 N1  -3.63230e-02
+26 tdiffpippim    u 1.0 N2  -1.06017e-01
+27 tdiffpippim    u 1.0 a1   4.78016e+00
+28 tdiffpippim    u 1.0 a2   4.99999e+00
+29 tdiffpippim    u 1.0 b1   1.98305e+00
+30 tdiffpippim    u 1.0 b2   5.07434e+00
+31 tdiffpippim    u 1.2 N1  -8.28318e-02
+32 tdiffpippim    u 1.2 N2  -1.00921e-08
+33 tdiffpippim    u 1.2 a1   2.12967e+00
+34 tdiffpippim    u 1.2 a2  -1.00000e+00
+35 tdiffpippim    u 1.2 b1   1.27922e+00
+36 tdiffpippim    u 1.2 b2   9.40052e+00
+37 tdiffpippim    u 1.6 N1  -1.62994e-09
+38 tdiffpippim    u 1.6 N2  -2.22868e-02
+39 tdiffpippim    u 1.6 a1  -1.00000e+00
+40 tdiffpippim    u 1.6 a2   4.99893e+00
+41 tdiffpippim    u 1.6 b1   9.17531e+00
+42 tdiffpippim    u 1.6 b2   1.27803e+00
+43 tdiffpippim    u 2.0 N1  -2.59547e-08
+44 tdiffpippim    u 2.0 N2  -6.70713e-11
+45 tdiffpippim    u 2.0 a1  -9.99999e-01
+46 tdiffpippim    u 2.0 a2   4.78548e+00
+47 tdiffpippim    u 2.0 b1   9.98847e+00
+48 tdiffpippim    u 2.0 b2   2.32854e+00
