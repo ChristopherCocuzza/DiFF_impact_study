@@ -72,16 +72,20 @@ conf['datasets']['dihadron_sia']['norm']={}
 conf['datasets']['dihadron_sia']['norm'][1000]={'value':    1.00000e+00,'fixed':False,'min':0.95,'max':1.05}
 
 
+
 ##--SIDIS dihadron (pi+,pi-)
 conf['datasets']['dihadron_sidis']={}
 conf['datasets']['dihadron_sidis']['filters']=[]
 #--filter out Kaon peak
-conf['datasets']['dihadron_sidis']['filters'].append("M>0.495 or M<0.485")
+# conf['datasets']['dihadron_sidis']['filters'].append("M>0.495 or M<0.485")
 #--filter out D0 peak
 conf['datasets']['dihadron_sidis']['filters'].append("M>1.875 or M<1.865")
 conf['datasets']['dihadron_sidis']['filters'].append("M<2.00")
 #--very difficult to fit lowest z bin
 conf['datasets']['dihadron_sidis']['filters'].append("z>0.25")
+conf['datasets']['dihadron_sidis']['filters'].append("Mh_ratio<0.75")
+# conf['datasets']['dihadron_sidis']['filters'].append("W2>10")
+conf['datasets']['dihadron_sidis']['filters'].append("z<0.8")
 #-----------------------------------------------------------------------------------------------------------------------
 conf['datasets']['dihadron_sidis']['xlsx']={}
 conf['datasets']['dihadron_sidis']['xlsx'][2000]='dihadron_sidis/expdata/2000.xlsx'  # HERMES SIDIS p , binned in x
@@ -93,6 +97,21 @@ conf['datasets']['dihadron_sidis']['xlsx'][2102]='dihadron_sidis/expdata/2102.xl
 conf['datasets']['dihadron_sidis']['xlsx'][2110]='dihadron_sidis/expdata/2110.xlsx'  # COMPASS SIDIS D, binned in x
 conf['datasets']['dihadron_sidis']['xlsx'][2111]='dihadron_sidis/expdata/2111.xlsx'  # COMPASS SIDIS D, binned in M
 conf['datasets']['dihadron_sidis']['xlsx'][2112]='dihadron_sidis/expdata/2112.xlsx'  # COMPASS SIDIS D, binned in z
+
+conf['datasets']['dihadron_sidis']['xlsx'][2113]='./baseline/sim/simulate-p-5.xlsx' #Pseudo-Data COMPASS SIDIS p
+conf['datasets']['dihadron_sidis']['xlsx'][2114]='./baseline/sim/simulate-p-10.xlsx' #Pseudo-Data COMPASS SIDIS p
+conf['datasets']['dihadron_sidis']['xlsx'][2115]='./baseline/sim/simulate-p-18.xlsx' #Pseudo-Data COMPASS SIDIS p
+
+conf['datasets']['dihadron_sidis']['xlsx'][2116]='./baseline/sim/simulate-p-c.xlsx' #Pseudo-Data COMPASS SIDIS p
+conf['datasets']['dihadron_sidis']['xlsx'][2117]='./baseline/sim/simulate-n-s.xlsx' #Pseudo-Data COMPASS SIDIS p
+
+conf['datasets']['dihadron_sidis']['xlsx'][2118]='./baseline/sim/simulate-p-c22.xlsx' #Pseudo-Data COMPASS SIDIS p
+# conf['datasets']['dihadron_sidis']['xlsx'][2119]='./baseline/sim/simulate-d-c.xlsx' #Pseudo-Data COMPASS SIDIS p
+# conf['datasets']['dihadron_sidis']['xlsx'][2120]='./baseline/sim/simulate-p-cb.xlsx' #Pseudo-Data COMPASS SIDIS p
+
+conf['datasets']['dihadron_sidis']['xlsx'][2123]='./baseline/sim/simulate-n-5.xlsx' #Pseudo-Data COMPASS SIDIS p
+conf['datasets']['dihadron_sidis']['xlsx'][2124]='./baseline/sim/simulate-n-10.xlsx' #Pseudo-Data COMPASS SIDIS p
+conf['datasets']['dihadron_sidis']['xlsx'][2125]='./baseline/sim/simulate-n-18.xlsx' #Pseudo-Data COMPASS SIDIS p
 #-----------------------------------------------------------------------------------------------------------------------
 conf['datasets']['dihadron_sidis']['norm']={}
 conf['datasets']['dihadron_sidis']['norm'][2000]={'value':    1.00000e+00,'fixed':False,'min':0.5,'max':1.5}
@@ -104,6 +123,7 @@ conf['datasets']['dihadron_sidis']['norm'][2102]={'value':    1.00000e+00,'fixed
 conf['datasets']['dihadron_sidis']['norm'][2110]={'value':    1.00000e+00,'fixed':False,'min':0.5,'max':1.5}
 conf['datasets']['dihadron_sidis']['norm'][2111]={'value':    1.00000e+00,'fixed':2110,'min':0.5,'max':1.5}
 conf['datasets']['dihadron_sidis']['norm'][2112]={'value':    1.00000e+00,'fixed':2110,'min':0.5,'max':1.5}
+
 
 
 ##--pp dihadron (pi+,pi-)
@@ -358,7 +378,22 @@ conf['steps'][istep]['datasets']['dihadron_sidis'].append(2101)  # COMPASS SIDIS
 conf['steps'][istep]['datasets']['dihadron_sidis'].append(2102)  # COMPASS SIDIS p, binned in z 
 conf['steps'][istep]['datasets']['dihadron_sidis'].append(2110)  # COMPASS SIDIS D, binned in x 
 conf['steps'][istep]['datasets']['dihadron_sidis'].append(2111)  # COMPASS SIDIS D, binned in M 
-conf['steps'][istep]['datasets']['dihadron_sidis'].append(2112)  # COMPASS SIDIS D, binned in z 
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2112)  # COMPASS SIDIS D, binned in z
+
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2113)  # COMPASS SIDIS D, binned in z
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2114)  # COMPASS SIDIS D, binned in z
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2115)
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2116)# COMPASS SIDIS D, binned in z
+# conf['steps'][istep]['datasets']['dihadron_sidis'].append(2117)# COMPASS SIDIS D, binned in z
+# conf['steps'][istep]['datasets']['dihadron_sidis'].append(2118)# COMPASS SIDIS D, binned in z
+# conf['steps'][istep]['datasets']['dihadron_sidis'].append(2119)# COMPASS SIDIS D, binned in z
+# conf['steps'][istep]['datasets']['dihadron_sidis'].append(2120)# COMPASS SIDIS D, binned in z
+# conf['steps'][istep]['datasets']['dihadron_sidis'].append(2117)
+
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2123)  # COMPASS SIDIS D, binned in z
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2124)  # COMPASS SIDIS D, binned in z
+conf['steps'][istep]['datasets']['dihadron_sidis'].append(2125)
+
 conf['steps'][istep]['datasets']['dihadron_pp']=[]
 conf['steps'][istep]['datasets']['dihadron_pp'].append(2100)  # STAR, RS=200, R<0.3, binned in PhT, eta < 0
 conf['steps'][istep]['datasets']['dihadron_pp'].append(2101)  # STAR, RS=200, R<0.3, binned in PhT, eta > 0
@@ -381,7 +416,7 @@ conf['steps'][istep]['datasets']['dihadron_pp'].append(3004)  # STAR, RS=500, bi
 #conf['steps'][istep]['datasets']['moments'].append(3001)   # PNDME, delta d 
 
 conf['FILT'] = {_: [] for _ in ['exp','par','value']}
-
+conf['FILT']['SB'] = [10]
 conf['FILT']['exp'].append(('dihadron_sia',1000,10))
 conf['FILT']['exp'].append(('dihadron_sia',103,10))
 conf['FILT']['exp'].append(('dihadron_sia',104,10))

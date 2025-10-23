@@ -72,6 +72,7 @@ def _gen_labels_by_echi2(wdir,istep):
         for idx in data['reactions'][reaction]:
             nexp+=1
             res=np.array(data['reactions'][reaction][idx]['residuals-rep'])
+            print(len(res))
             for i in range(len(res)):
                 echi2[i]+=(np.sum(res[i]**2)/len(res[i]))
     return echi2/nexp

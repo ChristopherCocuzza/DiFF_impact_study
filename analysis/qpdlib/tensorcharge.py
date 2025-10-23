@@ -109,7 +109,7 @@ def plot(ax,wdir,color,center=False):
 
         return b
 
-def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.006,xmax=0.99):
+def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.00006,xmax=0.99):
 
     load_config('%s/input.py'%wdir)
     istep=core.get_istep()
@@ -126,47 +126,70 @@ def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.006,xmax=0.99):
     ax=py.subplot(nrows,ncols,1)
 
     H,L=[],[]
-    #--plot our result
-    Q2 = 4
+    #--plot JAM3D
+    if mode==0: 
+        
+        du=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltau',4)
+        dd=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltad',4)
+        bb =ax.scatter(du,dd,color='green',s=8,alpha=0.7,zorder=0)
+        H.append(bb)
+        du=get_data('%s/data/JAM3D/JAM23/LQCD'%cwd,'deltau',4)
+        dd=get_data('%s/data/JAM3D/JAM23/LQCD'%cwd,'deltad',4)
+        bb =ax.scatter(du,dd,color='b',s=8,alpha=0.7,zorder=0)
+        H.append(bb)
+   
+    if mode==1: 
 
+        h=plot(ax,'%s/data/JAM3D/JAM23/noLQCD'%cwd,'g',center=False)
+        du=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltau',4)
+        dd=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltad',4)
+        bb,=ax.plot(np.mean(du),np.mean(dd),'ro',markersize=2,alpha=0.8,zorder=7,color='green')
+        H.append((h,bb))
+        h=plot(ax,'%s/data/JAM3D/JAM23/LQCD'%cwd,'b',center=True)
+        H.append(h)
+
+
+    L.append(r'${\rm JAM3D (no LQCD)}$')
+    L.append(r'${\rm JAM3D (w/ LQCD)}$')
+    
+    
+    #--plot JAMDIFF
+    data = load('%s/data/tpdf-moment-1-Q2=%3.5f.dat'%('./baseline',Q2))
+    du   = np.array(data['moments']['uv'])
+    dd   = np.array(data['moments']['dv'])
+    gT   = du - dd
+    if mode==0:
+        bb =ax.scatter(du,dd,color='red',s=8,alpha=0.7,zorder=1)
+        H.append(bb)
+    if mode==1:
+#         bb,=ax.plot(np.mean(du),np.mean(dd),'ro',markersize=10,zorder=5)
+        du   = np.array(data['moments']['uv'])
+        dd   = np.array(data['moments']['dv'])
+        b  = confidence_ellipse(du,dd,ax,n_std=1,lw=1,facecolor='red',alpha=0.7,zorder=2)
+        bb,=ax.plot(np.mean(du),np.mean(dd),'ro',markersize=2,alpha=0.7,zorder=8,color='red')
+        H.append((b,bb))
+    L.append(r'${\rm JAMDIFF}$')
+    
+    
+    #--plot our result
     if trunc==False:
         data = load('%s/data/tpdf-moment-1-Q2=%3.5f.dat'%(wdir,Q2))
     else: 
         data = load('%s/data/tpdf-truncmom-xmin=%3.5f-xmax=%3.5f-Q2=%3.5f'%(wdir,xmin,xmax,Q2))
     du   = np.array(data['moments']['uv'])
+    print(np.std(du))
     dd   = np.array(data['moments']['dv'])
-    gT   = du - dd
+    gT1   = du - dd
 
     if mode==0: 
-        bb =ax.scatter(du,dd,color='red',s=10)
+        bb =ax.scatter(du,dd,color='purple',s=10)
         H.append((bb))
     if mode==1: 
-        bb,=ax.plot(np.mean(du),np.mean(dd),'ro',markersize=2)
-        b  = confidence_ellipse(du,dd,ax,n_std=1,lw=1,facecolor='red',alpha=0.5)
+        bb,=ax.plot(np.mean(du),np.mean(dd),'ro',markersize=2,zorder=7,color='blue')
+        b  = confidence_ellipse(du,dd,ax,n_std=1,lw=1,facecolor='blue',alpha=0.6,zorder=3)
         H.append((b,bb))
-    L.append(r'${\rm JAM}$')
-
-    #--plot JAM3D
-    if mode==0: 
-        du=get_data('%s/data/JAM3D/JAM23/LQCD'%cwd,'deltau',4)
-        dd=get_data('%s/data/JAM3D/JAM23/LQCD'%cwd,'deltad',4)
-        bb =ax.scatter(du,dd,color='blue',s=8,alpha=0.5)
-        H.append((bb))
-        
-        du=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltau',4)
-        dd=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltad',4)
-        bb =ax.scatter(du,dd,color='green',s=8,alpha=0.5)
-        H.append((bb))
-   
-    if mode==1: 
-        h=plot(ax,'%s/data/JAM3D/JAM23/LQCD'%cwd,'b',center=True)
-        H.append(h)
-        
-        h=plot(ax,'%s/data/JAM3D/JAM23/noLQCD'%cwd,'g',center=True)
-        H.append(h)
-
-    L.append(r'${\rm JAM3D}$')
-    L.append(r'${\rm JAM3D (no LQCD)}$')
+    L.append(r'${\rm JAMDIFF+EIC(p+He)}$')
+    
     
     
     #Goldstein~et~al (4 GeV^2)
@@ -242,7 +265,7 @@ def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.006,xmax=0.99):
     minorLocator = MultipleLocator(0.05)
     ax.yaxis.set_minor_locator(minorLocator)
     
-    ax.legend(H,L,loc=1,fontsize=12,frameon=0,handletextpad=0.2,ncol=2,columnspacing=1.0)
+    ax.legend(H,L,loc=1,fontsize=11,frameon=0,handletextpad=0.2,ncol=2,columnspacing=1.0)
     
     
     
@@ -256,12 +279,22 @@ def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.006,xmax=0.99):
     D=[]
     #         gT     -dgT    +dgT    format  distance
     #--our result
+    # if mode==0:
+    #     ax.scatter(gT1,np.zeros(len(gT1)),color='purple',s=10)
+    #     ax.text(1.3,0+0.8-1,r'$\rm JAMDiFF+CLAS12$',size=12)
+    # if mode==1:
+        # mean, std = np.mean(gT1), np.std(gT1)
+        # D.append([mean ,std   ,std   ,'JAMDiFF+CLAS12'     ,'bo',0.08])
+
+
+
+    #--JAMDiFF
     if mode==0:
-        ax.scatter(gT,np.zeros(len(gT)),color='red',s=10)
-        ax.text(1.3,0+0.8-1,r'$\rm JAM$',size=12)
+        ax.scatter(gT,0.9*np.ones(len(gT)),color='red',s=10)
+        ax.text(1.3,0.97+0.8-1,r'$\rm JAMDiFF$',size=12)
     if mode==1:
         mean, std = np.mean(gT), np.std(gT)
-        D.append([mean ,std   ,std   ,'JAM'     ,'ro',0.08])
+        D.append([mean ,std   ,std   ,'JAMDiFF'     ,'ro',0.08])
 
     #--JAM22-3D
     #D.append([0.90 ,0.05  ,0.05  ,'JAM3D','bo',0.08])
@@ -270,21 +303,21 @@ def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.006,xmax=0.99):
     dd=get_data('%s/data/JAM3D/JAM23/LQCD'%cwd,'deltad',4)
     gT = du - dd
     if mode==0: 
-        bb =ax.scatter(gT,np.ones(len(gT)),color='blue',s=8,alpha=0.5)
-        ax.text(1.3,1+0.8-1,r'$\rm JAM3D (w/ LQCD)$',size=12)
+        bb =ax.scatter(gT,1.8*np.ones(len(gT)),color='blue',s=8,alpha=0.5)
+        ax.text(1.3,2*0.97+0.8-1,r'$\rm JAM3D (w/ LQCD)$',size=12)
     if mode==1: 
         mean, std = np.mean(gT), np.std(gT)
-        D.append([mean ,std   ,std   ,'JAM3D (w/ LQCD)'     ,'bo',0.08])
+        D.append([mean ,std   ,std   ,'JAM3D (w/ LQCD)'     ,'go',0.08])
+    
     du=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltau',4)
     dd=get_data('%s/data/JAM3D/JAM23/noLQCD'%cwd,'deltad',4)
     gT = du - dd
     if mode==0: 
-        bb =ax.scatter(gT,2*np.ones(len(gT)),color='green',s=8,alpha=0.5)
-        ax.text(1.3,2+0.8-1,r'$\rm JAM3D (no LQCD)$',size=12)
+        bb =ax.scatter(gT,2.7*np.ones(len(gT)),color='green',s=8,alpha=0.5)
+        ax.text(1.3,3*0.97+0.8-1,r'$\rm JAM3D (no LQCD)$',size=12)
     if mode==1: 
         mean, std = np.mean(gT), np.std(gT)
         D.append([mean ,std   ,std   ,'JAM3D (no LQCD)'     ,'go',0.08])
-        ax.errorbar(np.mean(gT),2,xerr=np.std(gT),fmt='go',markersize=4,capsize=0)
     
     
     D.append([0.69 ,0.21  ,0.21  ,"D'Alesio et al (2020)"   ,'ko',0.08])
@@ -303,9 +336,9 @@ def plot_tensorcharge(wdir,mode=1,Q2=4,trunc=False,xmin=0.006,xmax=0.99):
     
     for i in range(len(D)):
         d=D[i]
-        if mode==0: i = i+3
-        h=ax.errorbar(d[0],i,xerr=[[d[1]],[d[2]]],fmt='%s'%d[4],markersize=4,capsize=0)
-        ax.text(d[0]+d[2]+d[5],i+0.8-1,r'$\rm %s$'%d[3].replace(' ','~'),size=12)
+        if mode==0: i = i+4
+        h=ax.errorbar(d[0],0.97*i,xerr=[[d[1]],[d[2]]],fmt='%s'%d[4],markersize=4,capsize=0)
+        ax.text(d[0]+d[2]+d[5],0.97*i+0.8-1,r'$\rm %s$'%d[3].replace(' ','~'),size=12)
     
     
     

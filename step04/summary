@@ -1,0 +1,242 @@
+JAM FITTER
+count = 16157
+elapsed time(mins)=464.145337
+shifts  = 1
+npts    = 4372
+chi2    = 8265.561878
+rchi2   = 0.000000
+nchi2   = 0.311607
+chi2tot = 8265.873486
+dchi2(iter)  = inf
+dchi2(local) = -2009.571639
+
+reaction: dihadron_sia; Q20: 1
+filters: gamma<0.7
+filters: gamma_belle<0.7
+filters: M>0.495 or M<0.485
+filters: M>1.875 or M<1.865
+filters: M<2.00
+filters: z>0.25
+filters: gamma1<0.7
+filters: gamma2<0.7
+filters: M1>0.495 or M1<0.485
+filters: M2>0.495 or M2<0.485
+filters: M1>1.875 or M1<1.865
+filters: M2>1.875 or M2<1.865
+filters: z1>0.25
+filters: z2>0.25
+filters: M1<2.00
+filters: M2<2.00
+    idx tar                  col  npts       chi2  chi2/npts      rchi2      nchi2
+   1000   -                BELLE  1094    2462.25       2.25       0.00       0.31
+    103   -        pythia_global   200     953.26       4.77       0.00       0.00
+    104   -        pythia_global   198     594.62       3.00       0.00       0.00
+    203   -        pythia_global   229     328.35       1.43       0.00       0.00
+    204   -        pythia_global   225     488.68       2.17       0.00       0.00
+    205   -        pythia_global   199     240.70       1.21       0.00       0.00
+    303   -        pythia_global   223     334.95       1.50       0.00       0.00
+    304   -        pythia_global   222     520.45       2.34       0.00       0.00
+    305   -        pythia_global   203     221.89       1.09       0.00       0.00
+    403   -        pythia_global   223     383.46       1.72       0.00       0.00
+    404   -        pythia_global   217     402.80       1.86       0.00       0.00
+    405   -        pythia_global   201     211.15       1.05       0.00       0.00
+    503   -        pythia_global   225     377.11       1.68       0.00       0.00
+    504   -        pythia_global   209     473.01       2.26       0.00       0.00
+    505   -        pythia_global   204     266.65       1.31       0.00       0.00
+chi2 from D1 positivity: 6.22644
+1 diffpippim   b 0.28 N1   2.99996e+00
+2 diffpippim   b 0.28 a1  -1.01102e-01
+3 diffpippim   b 0.28 b1   1.00000e+01
+4 diffpippim    b 0.7 N1   2.42284e+00
+5 diffpippim    b 0.7 a1  -1.35174e-01
+6 diffpippim    b 0.7 b1   5.82294e+00
+7 diffpippim    b 1.0 N1   1.65180e+00
+8 diffpippim    b 1.0 a1  -2.13450e-01
+9 diffpippim    b 1.0 b1   5.26702e+00
+10 diffpippim    b 1.4 N1   7.44988e-01
+11 diffpippim    b 1.4 a1  -1.25163e-01
+12 diffpippim    b 1.4 b1   4.74115e+00
+13 diffpippim    b 2.0 N1   2.75195e-02
+14 diffpippim    b 2.0 a1   1.94405e+00
+15 diffpippim    b 2.0 b1   3.87680e+00
+16 diffpippim   c 0.28 N1   5.48681e-01
+17 diffpippim   c 0.28 a1   2.54257e+00
+18 diffpippim   c 0.28 b1   8.79002e+00
+19 diffpippim    c 0.5 N1   1.69521e+00
+20 diffpippim    c 0.5 a1   7.53273e-01
+21 diffpippim    c 0.5 b1   5.21046e+00
+22 diffpippim   c 0.75 N1   6.58119e-01
+23 diffpippim   c 0.75 a1   4.77535e+00
+24 diffpippim   c 0.75 b1   9.04052e+00
+25 diffpippim    c 1.0 N1   4.35620e-01
+26 diffpippim    c 1.0 a1   2.74767e+00
+27 diffpippim    c 1.0 b1   5.93295e+00
+28 diffpippim    c 1.2 N1   2.36076e-01
+29 diffpippim    c 1.2 a1   2.11112e+00
+30 diffpippim    c 1.2 b1   4.34638e+00
+31 diffpippim    c 1.6 N1   3.28721e-02
+32 diffpippim    c 1.6 a1   4.81750e+00
+33 diffpippim    c 1.6 b1   4.48530e+00
+34 diffpippim    c 2.0 N1   4.06748e-03
+35 diffpippim    c 2.0 a1   3.80604e+00
+36 diffpippim    c 2.0 b1   3.45565e+00
+37 diffpippim   g 0.28 N1   2.52179e+00
+38 diffpippim   g 0.28 a1   4.64647e+00
+39 diffpippim   g 0.28 b1   6.18211e+00
+40 diffpippim    g 0.7 N1   8.26909e-01
+41 diffpippim    g 0.7 a1   5.22299e+00
+42 diffpippim    g 0.7 b1   6.46223e+00
+43 diffpippim    g 1.4 N1   9.81988e-03
+44 diffpippim    g 1.4 a1   7.66835e+00
+45 diffpippim    g 1.4 b1   6.64470e+00
+46 diffpippim    g 2.0 N1   3.22886e-02
+47 diffpippim    g 2.0 a1   8.42711e+00
+48 diffpippim    g 2.0 b1   9.54429e+00
+49 diffpippim   s 0.28 N1   1.62231e-01
+50 diffpippim   s 0.28 a1   5.26234e+00
+51 diffpippim   s 0.28 b1   8.18759e+00
+52 diffpippim    s 0.5 N1   1.07709e+00
+53 diffpippim    s 0.5 a1   5.98159e-01
+54 diffpippim    s 0.5 b1   3.24698e+00
+55 diffpippim   s 0.75 N1   7.29597e-01
+56 diffpippim   s 0.75 a1   1.82774e+00
+57 diffpippim   s 0.75 b1   4.19468e+00
+58 diffpippim    s 1.0 N1   3.60353e-01
+59 diffpippim    s 1.0 a1   2.47311e+00
+60 diffpippim    s 1.0 b1   4.46722e+00
+61 diffpippim    s 1.2 N1   2.42125e-01
+62 diffpippim    s 1.2 a1   2.29935e+00
+63 diffpippim    s 1.2 b1   4.04315e+00
+64 diffpippim    s 1.6 N1   6.93692e-02
+65 diffpippim    s 1.6 a1   2.88904e+00
+66 diffpippim    s 1.6 b1   3.48872e+00
+67 diffpippim    s 2.0 N1   5.61085e-02
+68 diffpippim    s 2.0 a1   5.38532e-02
+69 diffpippim    s 2.0 b1   1.69857e+00
+70 diffpippim   u 0.28 N1   8.72006e-01
+71 diffpippim   u 0.28 N2   1.16097e-01
+72 diffpippim   u 0.28 N3  -5.08204e-01
+73 diffpippim   u 0.28 a1   2.55165e+00
+74 diffpippim   u 0.28 a2   4.87706e-01
+75 diffpippim   u 0.28 a3   3.78604e+00
+76 diffpippim   u 0.28 b1   3.85219e+00
+77 diffpippim   u 0.28 b2   1.60755e+00
+78 diffpippim   u 0.28 b3   4.04506e+00
+79 diffpippim    u 0.4 N1   2.25071e+00
+80 diffpippim    u 0.4 N2  -1.34966e+00
+81 diffpippim    u 0.4 N3   6.21148e-02
+82 diffpippim    u 0.4 a1   2.29425e+00
+83 diffpippim    u 0.4 a2   3.20508e+00
+84 diffpippim    u 0.4 a3   4.48594e-02
+85 diffpippim    u 0.4 b1   3.31908e+00
+86 diffpippim    u 0.4 b2   3.72065e+00
+87 diffpippim    u 0.4 b3   4.76606e-01
+88 diffpippim    u 0.5 N1   2.81170e+00
+89 diffpippim    u 0.5 N2   3.30272e-01
+90 diffpippim    u 0.5 N3  -1.99997e+00
+91 diffpippim    u 0.5 a1   1.39083e+00
+92 diffpippim    u 0.5 a2   6.76731e+00
+93 diffpippim    u 0.5 a3   3.16626e+00
+94 diffpippim    u 0.5 b1   1.19175e+00
+95 diffpippim    u 0.5 b2   1.87429e+00
+96 diffpippim    u 0.5 b3   1.39719e+00
+97 diffpippim    u 0.7 N1   3.40086e+00
+98 diffpippim    u 0.7 N2  -1.90503e+00
+99 diffpippim    u 0.7 N3   6.04716e-01
+100 diffpippim    u 0.7 a1   8.12448e-01
+101 diffpippim    u 0.7 a2   1.76304e+00
+102 diffpippim    u 0.7 a3  -1.98744e+00
+103 diffpippim    u 0.7 b1   1.09649e+00
+104 diffpippim    u 0.7 b2   1.22433e+00
+105 diffpippim    u 0.7 b3   2.57697e+00
+106 diffpippim   u 0.75 N1   2.38912e+00
+107 diffpippim   u 0.75 N2   7.44324e-02
+108 diffpippim   u 0.75 N3  -6.86818e-01
+109 diffpippim   u 0.75 a1   3.72352e-01
+110 diffpippim   u 0.75 a2   6.28681e+00
+111 diffpippim   u 0.75 a3   3.08571e+00
+112 diffpippim   u 0.75 b1   9.45658e-01
+113 diffpippim   u 0.75 b2   3.08882e+00
+114 diffpippim   u 0.75 b3   1.42930e+00
+115 diffpippim    u 0.8 N1   1.65113e+00
+116 diffpippim    u 0.8 N2   3.90106e-01
+117 diffpippim    u 0.8 N3  -9.78198e-01
+118 diffpippim    u 0.8 a1   1.78374e+00
+119 diffpippim    u 0.8 a2   5.09141e+00
+120 diffpippim    u 0.8 a3   2.40980e+00
+121 diffpippim    u 0.8 b1   2.04291e+00
+122 diffpippim    u 0.8 b2   8.90374e-01
+123 diffpippim    u 0.8 b3   9.61269e-01
+124 diffpippim    u 0.9 N1   1.85580e+00
+125 diffpippim    u 0.9 N2  -1.20627e+00
+126 diffpippim    u 0.9 N3   1.84034e-02
+127 diffpippim    u 0.9 a1   3.94031e+00
+128 diffpippim    u 0.9 a2   5.58306e+00
+129 diffpippim    u 0.9 a3   3.49749e+00
+130 diffpippim    u 0.9 b1   3.13122e+00
+131 diffpippim    u 0.9 b2   3.74784e+00
+132 diffpippim    u 0.9 b3   2.61793e-01
+133 diffpippim    u 1.0 N1   1.51132e+00
+134 diffpippim    u 1.0 N2   3.93166e-01
+135 diffpippim    u 1.0 N3   1.07519e-01
+136 diffpippim    u 1.0 a1  -2.00000e+00
+137 diffpippim    u 1.0 a2   3.83708e+00
+138 diffpippim    u 1.0 a3   1.37961e+00
+139 diffpippim    u 1.0 b1   3.34900e-02
+140 diffpippim    u 1.0 b2   4.61230e+00
+141 diffpippim    u 1.0 b3   7.90898e-01
+142 diffpippim    u 1.2 N1   1.02008e+00
+143 diffpippim    u 1.2 N2   4.96981e+00
+144 diffpippim    u 1.2 N3   1.84206e+00
+145 diffpippim    u 1.2 a1  -1.57487e-01
+146 diffpippim    u 1.2 a2  -1.11785e+00
+147 diffpippim    u 1.2 a3  -1.13961e+00
+148 diffpippim    u 1.2 b1   1.19268e+00
+149 diffpippim    u 1.2 b2   2.97497e+00
+150 diffpippim    u 1.2 b3   2.95982e+00
+151 diffpippim    u 1.3 N1   1.28431e+00
+152 diffpippim    u 1.3 N2  -1.36769e+00
+153 diffpippim    u 1.3 N3   7.93853e-01
+154 diffpippim    u 1.3 a1   4.10988e+00
+155 diffpippim    u 1.3 a2   3.42825e+00
+156 diffpippim    u 1.3 a3  -4.84897e-01
+157 diffpippim    u 1.3 b1   4.80214e+00
+158 diffpippim    u 1.3 b2   4.46195e+00
+159 diffpippim    u 1.3 b3   6.46506e-01
+160 diffpippim    u 1.4 N1   9.21389e-01
+161 diffpippim    u 1.4 N2  -3.47516e-01
+162 diffpippim    u 1.4 N3  -3.69646e-01
+163 diffpippim    u 1.4 a1   1.14678e+00
+164 diffpippim    u 1.4 a2   1.76787e+00
+165 diffpippim    u 1.4 a3   3.01209e+00
+166 diffpippim    u 1.4 b1   1.13264e+00
+167 diffpippim    u 1.4 b2   3.97850e+00
+168 diffpippim    u 1.4 b3   1.38047e+00
+169 diffpippim    u 1.6 N1   6.48232e-01
+170 diffpippim    u 1.6 N2   1.82982e-02
+171 diffpippim    u 1.6 N3  -4.80979e-01
+172 diffpippim    u 1.6 a1   7.05761e-01
+173 diffpippim    u 1.6 a2   3.95432e+00
+174 diffpippim    u 1.6 a3   1.96626e+00
+175 diffpippim    u 1.6 b1   2.54106e+00
+176 diffpippim    u 1.6 b2   6.50038e-01
+177 diffpippim    u 1.6 b3   4.99609e+00
+178 diffpippim    u 1.8 N1   5.90110e-01
+179 diffpippim    u 1.8 N2  -7.81620e-01
+180 diffpippim    u 1.8 N3   2.34767e-01
+181 diffpippim    u 1.8 a1   7.20582e+00
+182 diffpippim    u 1.8 a2   6.39276e+00
+183 diffpippim    u 1.8 a3   7.22131e+00
+184 diffpippim    u 1.8 b1   1.49848e+00
+185 diffpippim    u 1.8 b2   1.56295e+00
+186 diffpippim    u 1.8 b3   2.81879e+00
+187 diffpippim    u 2.0 N1   3.88495e-01
+188 diffpippim    u 2.0 N2  -4.00033e-01
+189 diffpippim    u 2.0 N3   1.94951e+00
+190 diffpippim    u 2.0 a1   2.83743e+00
+191 diffpippim    u 2.0 a2   2.37775e+00
+192 diffpippim    u 2.0 a3  -6.86786e-01
+193 diffpippim    u 2.0 b1   1.11239e+00
+194 diffpippim    u 2.0 b2   1.14199e+00
+195 diffpippim    u 2.0 b3   4.24699e+00
+196       norm dihadron_sia       1000  1.00893e+00

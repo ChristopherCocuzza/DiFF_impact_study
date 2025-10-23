@@ -49,7 +49,9 @@ def get_predictions(wdir,force=False,ncores=1,mod_conf=None,name=''):
         except: flag=False
     else: flag=False
 
-
+    # print(done['reactions']['dihadron_sidis'][2114]['syst_u']/done['reactions']['dihadron_sidis'][2114]['value'])
+    # print(done['reactions']['dihadron_sidis'][2113]['syst_u']/done['reactions']['dihadron_sidis'][2113]['value'])
+    # print(done['reactions']['dihadron_sidis'][2115]['syst_u']/done['reactions']['dihadron_sidis'][2115]['value'])
     #--choose parallelization based on what experiments are present
     nopar = ['idis','pidis','sidis','psidis','sia','SU23']
     _ncores = 1
@@ -96,7 +98,6 @@ def get_predictions(wdir,force=False,ncores=1,mod_conf=None,name=''):
             tabs[idx]['shift-rep']=[]
             tabs[idx]['rres-rep']=[]
         data['reactions'][_]=tabs
-
     print('\ngen predictions using %s\n'%wdir)
 
     checkdir('%s/data'%wdir)
@@ -144,7 +145,7 @@ def get_predictions(wdir,force=False,ncores=1,mod_conf=None,name=''):
         data['res'].append(res)
         data['rres'].append(rres)
         data['nres'].append(nres)
-
+        # if 
         #--save predictions of the current step and current replica at data
         for _ in obsres:
             for idx in data['reactions'][_]:
@@ -161,13 +162,11 @@ def get_predictions(wdir,force=False,ncores=1,mod_conf=None,name=''):
         #--convert tables to numpy array before saving
         for _ in ['res','rres','nres']:
             data[_]=np.array(data[_])
-
         if mod_conf==None:
             save(data,'%s/data/predictions-%d.dat'%(wdir,istep))
         else:
             save(data,'%s/data/predictions-%d-%s.dat'%(wdir,istep,name))
     print 
-
     #--close resman
     resman.shutdown()
 

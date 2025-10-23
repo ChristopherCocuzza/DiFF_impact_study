@@ -12,8 +12,8 @@ from tools.tools import checkdir,load
 
 #--user dependent paths
 user    ='yorgosaw'
-path    ='/work/JAM/'
-fitpack ='/w/jam-sciwork18/%s/Diffpack'%user
+path    ='/w/jam-sciwork24/'
+fitpack ='/w/jam-sciwork24/%s/Diffpack'%user
 wdir    =os.getcwd()
 #--get python version
 version = sys.version[0]
@@ -27,16 +27,16 @@ template="""#!/bin/csh
 #SBATCH --partition=production
 #SBATCH --cpus-per-task <cpu>
 #SBATCH --mem=<mem>G
-#SBATCH --time=3:00:00
-#SBATCH --constraint=el7|el9
+#SBATCH --time=24:00:00
+#SBATCH --constraint=el9
 #SBATCH --job-name="<name>"
 #SBATCH --output=/farm_out/<user>/<analysis>/<directory>/out/<name>.out
 #SBATCH --error=/farm_out/<user>/<analysis>/<directory>/err/<name>.err
 #SBATCH --export=NONE
 
-setenv FITPACK <fitpack>
-apptainer exec --bind /w/jam-sciwork18/ --bind /farm_out /u/scigroup/scicomp/jupyterhub/theory/theory-notebook.sif python <fitpack>/fitlib/maxlike.py -n <cpu> -v <verbose> <input> -wdir <wdir>/<directory> <prior>
 
+setenv FITPACK <fitpack>
+apptainer exec --bind /w/jam-sciwork24/ --bind /farm_out /u/scigroup/scicomp/jupyterhub/theory/theory-notebook.sif python <fitpack>/fitlib/maxlike.py -n <cpu> -v <verbose> <input> -wdir <wdir>/<directory> <prior>
 """
 
 template=template.replace('<user>',user)
@@ -120,9 +120,10 @@ if __name__=='__main__':
               if cnt==args.njobs: break
               time.sleep(0.1)
 
-    elif  args.task==1 or args.task==2:
+    elif  args.task==1 or args.task==2 or args.task==3:
           track='theory'
           if args.task==1: path2priors='%s/%s/msr-inspected'%(wdir,args.priors)
+          if args.task==3: path2priors='%s/%s/msr'%(wdir,args.priors)
           if args.task==2: 
               path2priors='%s/%s/msr-opt-priors'%(wdir,args.priors)
               print('Using opt-priors...' )

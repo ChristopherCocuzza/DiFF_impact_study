@@ -5,13 +5,14 @@ import copy
 #--matplotlib
 import matplotlib
 matplotlib.use('Agg')
+matplotlib.rc('text.latex',preamble=r'\usepackage{amssymb}')
 from matplotlib.ticker import MultipleLocator
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from matplotlib import cm
 import pylab as py
 
 #--from scipy stack 
-from scipy.integrate import quad, cumtrapz
+from scipy.integrate import quad#, cumtrapz
 from scipy.interpolate import griddata
 
 #--from tools
@@ -83,7 +84,7 @@ def gen_D(wdir,Q2=None,force=False):
 
     cnt = 0
     for par in replicas:
-        core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])
         lprint('%d/%d'%(cnt+1,len(replicas)))
 
         parman.set_new_params(par,initial=True)
@@ -163,32 +164,34 @@ def plot_D(wdir,Q2=None,mode=1):
     Mgrid = data['Mgrid']
 
     for flav in D:
+        diff = D[flav]
         if flav=='u': color = 'purple'
         if flav=='s': color = 'green'
         if flav=='c': color = 'orange'
         if flav=='b': color = 'pink'
         if flav=='g': color = 'blue'
 
+        #if flav!='b': alpha = 0.0
+        #else: alpha = 0.3
+
         #--plot with z fixed
         for i in range(len(Zfixed)):
             if i == 0: ax = ax11
             if i == 1: ax = ax12
             if i == 2: ax = ax13
-
-            result = []
-            for j in range(len(D[flav])):
-                interp = lambda m, z: griddata((Mgrid,Zgrid),D[flav][j],(m,z),fill_value=0,method='cubic',rescale=True)
-                result.append(interp(M,Zfixed[i]*np.ones(N)))
+            zfixed = Zfixed[i]*np.ones(N)
 
             if mode==0:
                 for j in range(len(D[flav])):
-                    hand[flav] ,= ax.plot(M,result[j],color=color,alpha=0.3,zorder=1)
+                    result = griddata((Mgrid,Zgrid),D[flav][j],(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                    hand[flav] ,= ax.plot(M,result,color=color,alpha=0.3,zorder=1)
               
 
             if mode==1:
-                mean = np.mean(result,axis=0)
-                std  = np.std (result,axis=0)
-
+                mean = np.mean(diff,axis=0)
+                std  = np.std (diff,axis=0)
+                mean = griddata((Mgrid,Zgrid),mean,(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                std  = griddata((Mgrid,Zgrid),std ,(M,zfixed),fill_value=0,method='cubic',rescale=True)
                 hand[flav]  = ax.fill_between(M,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
 
         #--plot with M fixed
@@ -196,22 +199,24 @@ def plot_D(wdir,Q2=None,mode=1):
             if i == 0: ax = ax21
             if i == 1: ax = ax22
             if i == 2: ax = ax23
-
-            result = []
-            for j in range(len(D[flav])):
-                interp = lambda m, z: griddata((Mgrid,Zgrid),D[flav][j],(m,z),fill_value=0,method='cubic',rescale=True)
-                result.append(interp(Mfixed[i]*np.ones(N),Z))
+            mfixed = Mfixed[i]*np.ones(N)
 
             if mode==0:
                 for j in range(len(D[flav])):
-                    hand[flav] ,= ax.plot(Z,result[j],color=color,alpha=0.3,zorder=1)
+                    result = griddata((Mgrid,Zgrid),D[flav][j],(mfixed,Z),fill_value=0,method='cubic',rescale=True)
+                    hand[flav] ,= ax.plot(Z,result,color=color,alpha=0.3,zorder=1)
               
 
             if mode==1:
-                mean = np.mean(result,axis=0)
-                std  = np.std (result,axis=0)
+                mean = np.mean(diff,axis=0)
+                std  = np.std (diff,axis=0)
+                mean = griddata((Mgrid,Zgrid),mean,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
+                std  = griddata((Mgrid,Zgrid),std ,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
 
                 hand[flav]  = ax.fill_between(Z,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
+
+
+
 
 
 
@@ -367,7 +372,6 @@ def plot_D(wdir,Q2=None,mode=1):
     print ('Saving figure to %s'%filename)
 
 
-
 def gen_H(wdir,Q2=None,force=False):
     
     FLAV=[]
@@ -383,7 +387,7 @@ def gen_H(wdir,Q2=None,force=False):
 
     if force==False:
         if 'tdiffpippim' not in conf['steps'][istep]['active distributions']:
-            #if 'tdiffpippim' not in conf['steps'][istep]['passive distributions']:
+            # if 'tdiffpippim' not in conf['steps'][istep]['passive distributions']:
             print('tdiffpippim is not an active or passive distribution')
             return 
 
@@ -391,7 +395,6 @@ def gen_H(wdir,Q2=None,force=False):
     resman=RESMAN(nworkers=1,parallel=False,datasets=False,load_lhapdf=False)
     parman=resman.parman
     parman.order=replicas[0]['order'][istep]
-
     jar=load('%s/data/jar-%d.dat'%(wdir,istep))
     replicas=jar['replicas']
 
@@ -412,7 +415,7 @@ def gen_H(wdir,Q2=None,force=False):
 
     cnt = 0
     for par in replicas:
-        core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        # core.mod_conf(istep,core.get_replicas(wdir)[cnt])
         lprint('%d/%d'%(cnt+1,len(replicas)))
 
         parman.set_new_params(par,initial=True)
@@ -423,8 +426,6 @@ def gen_H(wdir,Q2=None,force=False):
             H[flav].append(func)
  
         cnt+=1
-
-   
 
     print() 
     checkdir('%s/data'%wdir)
@@ -489,6 +490,7 @@ def plot_H(wdir,Q2=None,mode=1):
     Mgrid = data['Mgrid']
 
     for flav in H:
+        diff = H[flav]
         if flav=='u': color = 'purple'
 
         #--plot with z fixed
@@ -496,21 +498,19 @@ def plot_H(wdir,Q2=None,mode=1):
             if i == 0: ax = ax11
             if i == 1: ax = ax12
             if i == 2: ax = ax13
-
-            result = []
-            for j in range(len(H[flav])):
-                interp = lambda m, z: griddata((Mgrid,Zgrid),H[flav][j],(m,z),fill_value=0,method='cubic',rescale=True)
-                result.append(interp(M,Zfixed[i]*np.ones(N)))
+            zfixed = Zfixed[i]*np.ones(N)
 
             if mode==0:
                 for j in range(len(H[flav])):
-                    hand[flav] ,= ax.plot(M,result[j],color=color,alpha=0.3,zorder=1)
+                    result = griddata((Mgrid,Zgrid),H[flav][j],(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                    hand[flav] ,= ax.plot(M,result,color=color,alpha=0.3,zorder=1)
               
 
             if mode==1:
-                mean = np.mean(result,axis=0)
-                std  = np.std (result,axis=0)
-
+                mean = np.mean(diff,axis=0)
+                std  = np.std (diff,axis=0)
+                mean = griddata((Mgrid,Zgrid),mean,(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                std  = griddata((Mgrid,Zgrid),std ,(M,zfixed),fill_value=0,method='cubic',rescale=True)
                 hand[flav]  = ax.fill_between(M,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
 
         #--plot with M fixed
@@ -518,20 +518,19 @@ def plot_H(wdir,Q2=None,mode=1):
             if i == 0: ax = ax21
             if i == 1: ax = ax22
             if i == 2: ax = ax23
-
-            result = []
-            for j in range(len(H[flav])):
-                interp = lambda m, z: griddata((Mgrid,Zgrid),H[flav][j],(m,z),fill_value=0,method='cubic',rescale=True)
-                result.append(interp(Mfixed[i]*np.ones(N),Z))
+            mfixed = Mfixed[i]*np.ones(N)
 
             if mode==0:
                 for j in range(len(H[flav])):
-                    hand[flav] ,= ax.plot(Z,result[j],color=color,alpha=0.3,zorder=1)
+                    result = griddata((Mgrid,Zgrid),H[flav][j],(mfixed,Z),fill_value=0,method='cubic',rescale=True)
+                    hand[flav] ,= ax.plot(Z,result,color=color,alpha=0.3,zorder=1)
               
 
             if mode==1:
-                mean = np.mean(result,axis=0)
-                std  = np.std (result,axis=0)
+                mean = np.mean(diff,axis=0)
+                std  = np.std (diff,axis=0)
+                mean = griddata((Mgrid,Zgrid),mean,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
+                std  = griddata((Mgrid,Zgrid),std ,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
 
                 hand[flav]  = ax.fill_between(Z,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
 
@@ -556,6 +555,7 @@ def plot_H(wdir,Q2=None,mode=1):
     Mgrid = data['Mgrid']
 
     for flav in D:
+        diff = D[flav]
         if flav!='u': continue
 
         #--plot with z fixed
@@ -563,14 +563,10 @@ def plot_H(wdir,Q2=None,mode=1):
             if i == 0: ax = ax11
             if i == 1: ax = ax12
             if i == 2: ax = ax13
+            zfixed = Zfixed[i]*np.ones(N)
 
-            result = []
-            for j in range(len(D[flav])):
-                interp = lambda m, z: griddata((Mgrid,Zgrid),D[flav][j],(m,z),fill_value=0,method='cubic',rescale=True)
-                result.append(interp(M,Zfixed[i]*np.ones(N)))
-
-            mean = np.mean(result,axis=0)
-
+            mean = np.mean(diff,axis=0)
+            mean = griddata((Mgrid,Zgrid),mean,(M,zfixed),fill_value=0,method='cubic',rescale=True)
 
             bound = ax.plot(M,-mean,color='black',alpha=0.8,zorder=1)
 
@@ -579,13 +575,10 @@ def plot_H(wdir,Q2=None,mode=1):
             if i == 0: ax = ax21
             if i == 1: ax = ax22
             if i == 2: ax = ax23
+            mfixed = Mfixed[i]*np.ones(N)
 
-            result = []
-            for j in range(len(D[flav])):
-                interp = lambda m, z: griddata((Mgrid,Zgrid),D[flav][j],(m,z),fill_value=0,method='cubic',rescale=True)
-                result.append(interp(Mfixed[i]*np.ones(N),Z))
-
-            mean = np.mean(result,axis=0)
+            mean = np.mean(diff,axis=0)
+            mean = griddata((Mgrid,Zgrid),mean,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
 
             bound = ax.plot(Z,-mean,color='black',alpha=0.8,zorder=1)
 
@@ -712,125 +705,173 @@ def plot_H(wdir,Q2=None,mode=1):
     py.clf()
     print ('Saving figure to %s'%filename)
 
+#--twist-3 function
+def gen_G(wdir,Q2=None,force=False):
+    
+    FLAV=[]
+    FLAV.append('u')
+
+    print('\ngenerating twist-3 tdiff G at Q2 = %s from %s'%(Q2,wdir))
+    load_config('%s/input.py'%wdir)
+    istep=core.get_istep()
+    replicas=core.get_replicas(wdir)
+    core.mod_conf(istep,replicas[0]) #--set conf as specified in istep   
+
+    if Q2==None: Q2 = conf['Q20']
+
+    if force==False:
+        if 'twist3diffGpippim' not in conf['steps'][istep]['active distributions']:
+            #if 'tdiffpippim' not in conf['steps'][istep]['passive distributions']:
+            print('twist3diffGpippim is not an active or passive distribution')
+            return 
+
+    conf['SofferBound'] = False
+    resman=RESMAN(nworkers=1,parallel=False,datasets=False,load_lhapdf=False)
+    parman=resman.parman
+    parman.order=replicas[0]['order'][istep]
+
+    jar=load('%s/data/jar-%d.dat'%(wdir,istep))
+    replicas=jar['replicas']
+
+    diff=conf['twist3diffGpippim']
+    #--setup kinematics
+    NZ,NM = 20,50
+    Z=np.linspace(0.19,0.99,NZ)
+    M=np.linspace(0.28,2.05,NM)
+    shape = (NM,NZ)
+    L = NM*NZ
+
+    Zgrid, Mgrid = np.meshgrid(Z,M)
+    Zgrid = Zgrid.flatten()
+    Mgrid = Mgrid.flatten()
 
 
+    G = {}
 
-#--deprecated
-def plot_R(wdir,Q2=None,mode=1):
+    cnt = 0
+    for par in replicas:
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        lprint('%d/%d'%(cnt+1,len(replicas)))
+
+        parman.set_new_params(par,initial=True)
+
+        for flav in FLAV:
+            if flav not in G: G[flav] = []
+            func = diff.get_H(Zgrid,Mgrid,Q2*np.ones(L),flav,evolve=True)
+            G[flav].append(func)
+ 
+        cnt+=1
+
+   
+
+    print() 
+    checkdir('%s/data'%wdir)
+
+    filename='%s/data/twist3diffG-Q2=%3.5f.dat'%(wdir,Q2)
+
+    save({'Zgrid':Zgrid,'Mgrid':Mgrid,'Q2':Q2,'G':G},filename)
+    print ('Saving data to %s'%filename)
+
+def plot_G(wdir,Q2=None,mode=1):
     #--mode 0: plot each replica
     #--mode 1: plot average and standard deviation of replicas 
 
-    #--plot ratio of H/D for up quark
-
+    hand = {}
+    thy  = {}
     load_config('%s/input.py'%wdir)
     istep=core.get_istep()
     if Q2==None: Q2 = conf['Q20']
 
-    if 'diffpippim' not in conf['steps'][istep]['active distributions']:
-        #if 'diffpippim' not in conf['steps'][istep]['passive distributions']:
-        print('diffpippim is not an active or passive distribution')
-        return 
-
-    if 'tdiffpippim' not in conf['steps'][istep]['active distributions']:
+    if 'twist3diffGpippim' not in conf['steps'][istep]['active distributions']:
         #if 'tdiffpippim' not in conf['steps'][istep]['passive distributions']:
-        print('tdiffpippim is not an active or passive distribution')
+        print('twist3diffGpippim is not an active or passive distribution')
         return 
+    
+    conf['SofferBound'] = False
+    RESMAN(datasets=False,load_lhapdf=False)
+    tdiff = conf['twist3diffGpippim']
 
-    nrows,ncols=1,2
+    M0 = tdiff.M0['u']
+    nrows,ncols=2,3
     N = nrows*ncols
-    fig = py.figure(figsize=(ncols*7,nrows*6))
+    fig = py.figure(figsize=(ncols*6,nrows*5))
     ax11 = py.subplot(nrows,ncols,1)
     ax12 = py.subplot(nrows,ncols,2)
-
-    hand = {}
-    thy  = {}
-
-    #--load data if it exists
-    filename='%s/data/diff-Q2=%3.5f.dat'%(wdir,Q2)
-    try:
-        data=load(filename)
-    #--generate data and then load it if it does not exist
-    except:
-        gen_D(wdir,Q2)
-        data=load(filename)
+    ax13 = py.subplot(nrows,ncols,3)
+    ax21 = py.subplot(nrows,ncols,4)
+    ax22 = py.subplot(nrows,ncols,5)
+    ax23 = py.subplot(nrows,ncols,6)
 
     #--load data if it exists
-    filename='%s/data/tdiff-Q2=%3.5f.dat'%(wdir,Q2)
+    filename='%s/data/twist3diffG-Q2=%3.5f.dat'%(wdir,Q2)
     try:
-        tdata=load(filename)
+        data=load(filename)
     #--generate data and then load it if it does not exist
     except:
         gen_H(wdir,Q2)
-        tdata=load(filename)
+        data=load(filename)
         
     replicas=core.get_replicas(wdir)
     cluster,colors,nc,cluster_order = classifier.get_clusters(wdir,istep,kc) 
     best_cluster=cluster_order[0]
 
-    mpi = 0.13803
+    Zfixed = [0.25,0.45,0.65]
+    Mfixed = [0.40,1.00,1.60]
 
-    Z = data['Z']
-    M = data['M']
-    Zfixed = data['Zfixed']
-    Mfixed = data['Mfixed']
+    N = 100
+    Z = np.linspace(0.20,0.99,N)
+    M = np.linspace(0.28,2.05,N)
 
-    for flav in ['u']:
- 
-        #--plot as function of Mh with Z fixed
-        r = 0.5*np.sqrt(1-4*mpi**2/M**2)
-        D = np.array( data['DfuncM'][flav])
-        H = np.array(tdata['HfuncM'][flav])
-        R = r*H/D
+    G     = data['G']
+    Zgrid = data['Zgrid']
+    Mgrid = data['Mgrid']
 
-        for i in range(len(D)):
-            if i==0: color = 'purple'
-            if i==1: color = 'green'
-            if i==2: color = 'orange'
+    for flav in G:
+        diff = G[flav]
+        if flav=='u': color = 'purple'
 
-            ax = ax11
+        #--plot with z fixed
+        for i in range(len(Zfixed)):
+            if i == 0: ax = ax11
+            if i == 1: ax = ax12
+            if i == 2: ax = ax13
+            zfixed = Zfixed[i]*np.ones(N)
 
-            alpha = 0.8
-            RS    = 10.58
-            ind   = np.where(M < alpha*RS/2.0 * Zfixed[i])
-            
             if mode==0:
-                for j in range(len(D[i])):
-                    hand[i] ,= ax.plot(M[ind],R[i][j][ind],color=color,alpha=0.3,zorder=1)
+                for j in range(len(G[flav])):
+                    result = griddata((Mgrid,Zgrid),G[flav][j],(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                    hand[flav] ,= ax.plot(M,result,color=color,alpha=0.3,zorder=1)
               
 
             if mode==1:
-                mean = np.mean(R,axis=1)[i]
-                std  = np.std (R,axis=1)[i]
+                mean = np.mean(diff,axis=0)
+                std  = np.std (diff,axis=0)
+                mean = griddata((Mgrid,Zgrid),mean,(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                std  = griddata((Mgrid,Zgrid),std ,(M,zfixed),fill_value=0,method='cubic',rescale=True)
+                hand[flav]  = ax.fill_between(M,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
 
-                hand[i]  = ax.fill_between(M[ind],(mean-std)[ind],(mean+std)[ind],color=color,alpha=0.8,zorder=1)
-           
-        #--plot as function of Z with Mh fixed
-        D = np.array( data['DfuncZ'][flav])
-        H = np.array(tdata['HfuncZ'][flav])
-
-        for i in range(len(D)):
-            if i==0: color = 'purple'
-            if i==1: color = 'green'
-            if i==2: color = 'orange'
-            r = 0.5*np.sqrt(1-4*mpi**2/Mfixed[i]**2)
-
-            R = r*H[i]/D[i]
-
-            ax = ax12
-
-            alpha = 0.8
-            RS  = 10.58
-            ind = np.where(Mfixed[i] < alpha*RS/2.0 * Z)
+        #--plot with M fixed
+        for i in range(len(Mfixed)):
+            if i == 0: ax = ax21
+            if i == 1: ax = ax22
+            if i == 2: ax = ax23
+            mfixed = Mfixed[i]*np.ones(N)
 
             if mode==0:
-                for j in range(len(D[i])):
-                    hand[i] ,= ax.plot(Z[ind],R[j][ind],color=color,alpha=0.3,zorder=1)
+                for j in range(len(G[flav])):
+                    result = griddata((Mgrid,Zgrid),G[flav][j],(mfixed,Z),fill_value=0,method='cubic',rescale=True)
+                    hand[flav] ,= ax.plot(Z,result,color=color,alpha=0.3,zorder=1)
+              
 
             if mode==1:
-                mean = np.mean(R,axis=0)
-                std  = np.std (R,axis=0)
+                mean = np.mean(diff,axis=0)
+                std  = np.std (diff,axis=0)
+                mean = griddata((Mgrid,Zgrid),mean,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
+                std  = griddata((Mgrid,Zgrid),std ,(mfixed,Z),fill_value=0,method='cubic',rescale=True)
 
-                hand[i]  = ax.fill_between(Z[ind],(mean-std)[ind],(mean+std)[ind],color=color,alpha=0.8,zorder=1)
+                hand[flav]  = ax.fill_between(Z,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
+
+
 
 
 
@@ -838,88 +879,508 @@ def plot_R(wdir,Q2=None,mode=1):
     #--SET UP PLOT
     ##########################
 
-    for ax in [ax11]:
-        ax.set_xlim(0.3,2.0)
+    for ax in [ax11,ax12,ax13]:
+          ax.tick_params(axis='both', which='major', top=True, right=True, direction='in',labelsize=30,length=8)
+          ax.tick_params(axis='both', which='minor', top=True, right=True, direction='in',labelsize=30,length=4)
 
-        ax.tick_params(axis='both', which='major', top=True, right=True, direction='in',labelsize=30,length=8)
-        ax.tick_params(axis='both', which='minor', top=True, right=True, direction='in',labelsize=30,length=4)
+          minorLocator = MultipleLocator(0.1)
+          ax.xaxis.set_minor_locator(minorLocator)
+          minorLocator = MultipleLocator(1.0)
 
-        ax.set_xticks([0.4,0.8,1.2,1.6])
-
-        minorLocator = MultipleLocator(0.1)
-        ax.xaxis.set_minor_locator(minorLocator)
-        minorLocator = MultipleLocator(1.0)
-
-        ax.set_xlabel(r'\boldmath$M_h~[{\rm GeV}]$',size=25)
-
-    for ax in [ax12]:
-        ax.set_xlim(0.2,1.0)
-
-        ax.tick_params(axis='both', which='major', top=True, right=True, direction='in',labelsize=30,length=8,labelleft=False)
-        ax.tick_params(axis='both', which='minor', top=True, right=True, direction='in',labelsize=30,length=4,labelleft=False)
-
-        ax.set_xticks([0.4,0.6,0.8])
-
-        minorLocator = MultipleLocator(0.05)
-        ax.xaxis.set_minor_locator(minorLocator)
-
-        ax.set_xlabel(r'\boldmath$z$',size=25)
-
-
-    ax11.set_ylabel(r'\boldmath$R(z,M_h)$',size=25)
-
-    #ax12.tick_params(labelleft=False)
-
-    for ax in [ax11,ax12]:
-        ax.set_ylim(-0.60,0.00)
-        ax.set_yticks([-0.5,-0.4,-0.3,-0.2,-0.1])
-        minorLocator = MultipleLocator(0.05)
-        ax.yaxis.set_minor_locator(minorLocator)
-
-    ax11.text(0.05,0.60,r'\boldmath$Q^2=%s~{\rm GeV}^2$'%Q2, transform=ax11.transAxes,size=20)
-
-    #ax11.text(0.40,0.85,r'$z=0.25$', transform=ax11.transAxes,size=20)
-    #ax12.text(0.40,0.85,r'$z=0.45$', transform=ax12.transAxes,size=20)
-    #ax13.text(0.40,0.85,r'$z=0.65$', transform=ax13.transAxes,size=20)
-
-    #ax21.text(0.35,0.85,r'$M_h=0.4~{\rm GeV}$', transform=ax21.transAxes,size=20)
-    #ax22.text(0.35,0.85,r'$M_h=0.8~{\rm GeV}$', transform=ax22.transAxes,size=20)
-    #ax23.text(0.35,0.85,r'$M_h=1.0~{\rm GeV}$', transform=ax23.transAxes,size=20)
-
-    handles = []
-    handles.append(hand[0])
-    handles.append(hand[1])
-    handles.append(hand[2])
-
-    labels = []
-    labels.append(r'\boldmath$z=0.25$')
-    labels.append(r'\boldmath$z=0.45$')
-    labels.append(r'\boldmath$z=0.65$')
-
-    ax11.legend(handles,labels,loc='upper left',fontsize=20,frameon=0,handletextpad=0.3,handlelength=0.9,ncol=1,columnspacing=1.0)
+          ax.set_xlabel(r'\boldmath$M_h~[{\rm GeV}]$',size=25)
     
-    labels = []
-    labels.append(r'\boldmath$M_h=0.4~{\rm GeV}$')
-    labels.append(r'\boldmath$M_h=1.0~{\rm GeV}$')
-    labels.append(r'\boldmath$M_h=1.6~{\rm GeV}$')
+    ax11.set_xlim(0.28,1.3)
+    ax11.set_xticks([0.4,0.6,0.8,1.0,1.2])
 
-    ax12.legend(handles,labels,loc='upper right',fontsize=20,frameon=0,handletextpad=0.3,handlelength=0.9,ncol=1,columnspacing=1.0)
+    ax12.set_xlim(0.28,2.0)
+    ax12.set_xticks([0.4,0.8,1.2,1.6])
+
+    ax13.set_xlim(0.28,2.0)
+    ax13.set_xticks([0.4,0.8,1.2,1.6])
+
+    ax21.set_xlim(0.2,1.0)
+    ax21.set_xticks([0.4,0.6,0.8])
+
+    ax22.set_xlim(0.2,1.0)
+    ax22.set_xticks([0.4,0.6,0.8])
+
+    ax23.set_xlim(0.4,1.0)
+    ax23.set_xticks([0.6,0.8])
+
+
+    for ax in [ax21,ax22,ax23]:
+
+          ax.tick_params(axis='both', which='major', top=True, right=True, direction='in',labelsize=30,length=8)
+          ax.tick_params(axis='both', which='minor', top=True, right=True, direction='in',labelsize=30,length=4)
+
+          minorLocator = MultipleLocator(0.1)
+          ax.xaxis.set_minor_locator(minorLocator)
+          minorLocator = MultipleLocator(1.0)
+          #ax.yaxis.set_minor_locator(minorLocator)
+
+          ax.set_xlabel(r'\boldmath$z$',size=25)
+
+    for ax in [ax11,ax12,ax13,ax21,ax22,ax23]:
+        ax.axhline(0,0,1,color='black',ls='--',alpha=0.5)
+
+    #--plot grid points
+    #for m in M0:
+    #    for ax in [ax11,ax12,ax13]:
+    #        ax.axvline(m,0,1,alpha=0.1,ls='--',color='black')
+
+    ax11.set_ylabel(r'\boldmath$\tilde{G}^{\sphericalangle, u}(z,M_h) [{\rm GeV}^{-1}]$',size=25)
+    ax21.set_ylabel(r'\boldmath$\tilde{G}^{\sphericalangle, u}(z,M_h) [{\rm GeV}^{-1}]$',size=25)
+
+    ax11.set_ylim(-1.5,0.8)
+    ax12.set_ylim(-0.5,0.2)
+    ax13.set_ylim(-0.2,0.2)
+    ax21.set_ylim(-1.0,0.2)
+    ax22.set_ylim(-0.2,0.8)
+    ax23.set_ylim(-0.2,0.2)
+
+
+    minorLocator = MultipleLocator(0.25)
+    ax11.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.10)
+    ax12.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.05)
+    ax13.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.25)
+    ax21.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.25)
+    ax22.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.05)
+    ax23.yaxis.set_minor_locator(minorLocator)
+
+
+    ax22.text(0.30,0.70,r'\boldmath$\mu^2=%s~{\rm GeV}^2$'%Q2, transform=ax22.transAxes,size=20)
+
+    ax11.text(0.40,0.05,r'$z=0.25$', transform=ax11.transAxes,size=20)
+    ax12.text(0.40,0.05,r'$z=0.45$', transform=ax12.transAxes,size=20)
+    ax13.text(0.40,0.05,r'$z=0.65$', transform=ax13.transAxes,size=20)
+
+    ax21.text(0.35,0.05,r'$M_h=0.4~{\rm GeV}$', transform=ax21.transAxes,size=20)
+    ax22.text(0.35,0.85,r'$M_h=1.0~{\rm GeV}$', transform=ax22.transAxes,size=20)
+    ax23.text(0.35,0.05,r'$M_h=1.6~{\rm GeV}$', transform=ax23.transAxes,size=20)
+
+    #ax13.text(0.68,0.75,r'\boldmath$5 \times D_1^q$', transform=ax13.transAxes,size=30)
+    #ax23.text(0.68,0.75,r'\boldmath$5 \times D_1^q$', transform=ax23.transAxes,size=30)
+
+    #handles = []
+    #handles.append(hand['u'])
+
+    #labels = []
+    #labels.append(r'\boldmath$u$')
+
+    #ax11.legend(handles,labels,loc='lower right',fontsize=30,frameon=0,handletextpad=0.3,handlelength=0.9,ncol=1,columnspacing=1.0)
 
     py.tight_layout()
-    py.subplots_adjust(hspace=0.02,wspace=0.02)
+    py.subplots_adjust(hspace=0.3,wspace=0.2)
 
-    filename = '%s/gallery/diffs-R-%3.5f'%(wdir,Q2)
+    filename = '%s/gallery/twist3diffG-%3.5f'%(wdir,Q2)
     if mode==1: filename += '-bands'
 
     filename+='.png'
     ax11.set_rasterized(True)
     ax12.set_rasterized(True)
+    ax13.set_rasterized(True)
+    ax21.set_rasterized(True)
+    ax22.set_rasterized(True)
+    ax23.set_rasterized(True)
 
     checkdir('%s/gallery'%wdir)
     py.savefig(filename)
     py.clf()
     print ('Saving figure to %s'%filename)
 
+
+
+#--conditional probabilities
+def gen_D_Mh_given_z(wdir,Q2=None,force=False):
+    
+    FLAV=[]
+    FLAV.append('u')
+    FLAV.append('s')
+    FLAV.append('c')
+    FLAV.append('b')
+    FLAV.append('g')
+
+    print('\ngenerating diff expectation (Mh given z) at Q2 = %s from %s'%(Q2,wdir))
+    load_config('%s/input.py'%wdir)
+    istep=core.get_istep()
+    replicas=core.get_replicas(wdir)
+    core.mod_conf(istep,replicas[0]) #--set conf as specified in istep   
+
+    if Q2==None: Q2 = conf['Q20']
+
+    if force==False:
+        if 'diffpippim' not in conf['steps'][istep]['active distributions']:
+            #if 'diffpippim' not in conf['steps'][istep]['passive distributions']:
+            print('diffpippim is not an active or passive distribution')
+            return 
+
+    conf['SofferBound'] = False
+    resman=RESMAN(nworkers=1,parallel=False,datasets=False,load_lhapdf=False)
+    parman=resman.parman
+    parman.order=replicas[0]['order'][istep]
+
+    jar=load('%s/data/jar-%d.dat'%(wdir,istep))
+    replicas=jar['replicas']
+
+    diff=conf['diffpippim']
+    #--setup kinematics
+    NZ,NM = 40,50
+    #--Gaussian quadrature integration for Mh
+    xg, wg = np.polynomial.legendre.leggauss(NM)
+    Mmin,Mmax = 0.28,2.00
+    Z=np.linspace(0.19,0.99,NZ)
+    #M=np.linspace(0.28,2.05,NM)
+    M = 0.5*(Mmax-Mmin)*xg + 0.5*(Mmax + Mmin)
+    shape = (NM,NZ)
+    L = NM*NZ
+
+    Zgrid, Mgrid = np.meshgrid(Z,M)
+    Zgrid = Zgrid.flatten()
+    Mgrid = Mgrid.flatten()
+
+    Mjac = 0.5*(Mmax - Mmin)
+    Mbin = Mmax - Mmin
+
+
+    D = {}
+
+    cnt = 0
+    for par in replicas:
+        #if cnt>5: continue
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        lprint('%d/%d'%(cnt+1,len(replicas)))
+
+        parman.set_new_params(par,initial=True)
+
+        for flav in FLAV:
+            if flav not in D: D[flav] = []
+            func = diff.get_D(Zgrid,Mgrid,Q2*np.ones(L),flav,evolve=True)
+
+            num = Mgrid*func
+            den = func
+
+            num = np.reshape(num, shape).T
+            den = np.reshape(den, shape).T
+
+            num = np.sum(wg*num,axis=1)*Mjac/Mbin
+            den = np.sum(wg*den,axis=1)*Mjac/Mbin
+
+            result = num/den
+
+            #print(flav)
+            #print(num)
+
+            D[flav].append(result)
+
+        cnt+=1
+
+   
+
+    print() 
+    checkdir('%s/data'%wdir)
+
+    filename='%s/data/diff-Mh-given-z-Q2=%3.5f.dat'%(wdir,Q2)
+
+    save({'Z':Z,'Mmin':Mmin,'Mmax':Mmax,'Q2':Q2,'D':D},filename)
+    print ('Saving data to %s'%filename)
+
+def gen_D_z_given_Mh(wdir,Q2=None,force=False):
+    
+    FLAV=[]
+    FLAV.append('u')
+    FLAV.append('s')
+    FLAV.append('c')
+    FLAV.append('b')
+    FLAV.append('g')
+
+    print('\ngenerating diff expectation (z given Mh) at Q2 = %s from %s'%(Q2,wdir))
+    load_config('%s/input.py'%wdir)
+    istep=core.get_istep()
+    replicas=core.get_replicas(wdir)
+    core.mod_conf(istep,replicas[0]) #--set conf as specified in istep   
+
+    if Q2==None: Q2 = conf['Q20']
+
+    if force==False:
+        if 'diffpippim' not in conf['steps'][istep]['active distributions']:
+            #if 'diffpippim' not in conf['steps'][istep]['passive distributions']:
+            print('diffpippim is not an active or passive distribution')
+            return 
+
+    conf['SofferBound'] = False
+    resman=RESMAN(nworkers=1,parallel=False,datasets=False,load_lhapdf=False)
+    parman=resman.parman
+    parman.order=replicas[0]['order'][istep]
+
+    jar=load('%s/data/jar-%d.dat'%(wdir,istep))
+    replicas=jar['replicas']
+
+    diff=conf['diffpippim']
+    #--setup kinematics
+    NZ,NM = 40,50
+    #--Gaussian quadrature integration for Mh
+    xg, wg = np.polynomial.legendre.leggauss(NZ)
+    Zmin,Zmax = 0.25,1.00
+    M=np.linspace(0.28,2.05,NM)
+    Z = 0.5*(Zmax-Zmin)*xg + 0.5*(Zmax + Zmin)
+    shape = (NM,NZ)
+    L = NM*NZ
+
+    Zgrid, Mgrid = np.meshgrid(Z,M)
+    Zgrid = Zgrid.flatten()
+    Mgrid = Mgrid.flatten()
+
+    Zjac = 0.5*(Zmax - Zmin)
+    Zbin = Zmax - Zmin
+
+    D = {}
+
+    cnt = 0
+    for par in replicas:
+        #if cnt>5: continue
+        core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        lprint('%d/%d'%(cnt+1,len(replicas)))
+
+        parman.set_new_params(par,initial=True)
+
+        for flav in FLAV:
+            if flav not in D: D[flav] = []
+            func = diff.get_D(Zgrid,Mgrid,Q2*np.ones(L),flav,evolve=True)
+
+            num = Zgrid*func
+            den = func
+
+
+            num = np.reshape(num, shape)
+            den = np.reshape(den, shape)
+
+            num = np.sum(wg*num,axis=1)*Zjac/Zbin
+            den = np.sum(wg*den,axis=1)*Zjac/Zbin
+
+            result = num/den
+
+            D[flav].append(result)
+
+        cnt+=1
+
+   
+
+    print() 
+    checkdir('%s/data'%wdir)
+
+    filename='%s/data/diff-z-given-Mh-Q2=%3.5f.dat'%(wdir,Q2)
+
+    save({'M':M,'Zmin':Zmin,'Zmax':Zmax,'Q2':Q2,'D':D},filename)
+    print ('Saving data to %s'%filename)
+
+
+#--with cuts
+def gen_D_Mh_given_z_cut(wdir,Q2=None,force=False):
+    
+    FLAV=[]
+    FLAV.append('u')
+    FLAV.append('s')
+    FLAV.append('c')
+    FLAV.append('b')
+    FLAV.append('g')
+
+    print('\ngenerating diff expectation (Mh given z) at Q2 = %s from %s'%(Q2,wdir))
+    load_config('%s/input.py'%wdir)
+    istep=core.get_istep()
+    replicas=core.get_replicas(wdir)
+    core.mod_conf(istep,replicas[0]) #--set conf as specified in istep   
+
+    if Q2==None: Q2 = conf['Q20']
+
+    if force==False:
+        if 'diffpippim' not in conf['steps'][istep]['active distributions']:
+            #if 'diffpippim' not in conf['steps'][istep]['passive distributions']:
+            print('diffpippim is not an active or passive distribution')
+            return 
+
+    conf['SofferBound'] = False
+    resman=RESMAN(nworkers=1,parallel=False,datasets=False,load_lhapdf=False)
+    parman=resman.parman
+    parman.order=replicas[0]['order'][istep]
+
+    jar=load('%s/data/jar-%d.dat'%(wdir,istep))
+    replicas=jar['replicas']
+
+    diff=conf['diffpippim']
+    #--setup kinematics
+    NZ,NM = 40,50
+    #--Gaussian quadrature integration for Mh
+    xg, wg = np.polynomial.legendre.leggauss(NM)
+    Mmin0,Mmax0 = 0.28,2.00
+    Mbin = Mmax0 - Mmin0
+    Z=np.linspace(0.19,0.99,NZ)
+    alpha, RS = 0.7, 10.58
+    M = []
+    Mjac = []
+    for i in range(len(Z)):
+        Mmax1 = Mmax0
+        Mmax2 = alpha*RS*Z[i]/2
+        Mmax = min(Mmax1, Mmax2)
+        Mmin = Mmin0
+        m = 0.5*(Mmax-Mmin)*xg + 0.5*(Mmax + Mmin)
+        M.append(m)
+        Mjac.append(0.5*(Mmax - Mmin))
+ 
+    shape = (NM,NZ)
+    L = NM*NZ
+
+    Zgrid = np.reshape(np.repeat(Z, NM), (NZ,NM)).T
+    Mgrid = np.array(M).T
+
+    Zgrid = Zgrid.flatten()
+    Mgrid = Mgrid.flatten()
+
+    D = {}
+
+    cnt = 0
+    for par in replicas:
+        #if cnt>5: continue
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        lprint('%d/%d'%(cnt+1,len(replicas)))
+
+        parman.set_new_params(par,initial=True)
+
+        for flav in FLAV:
+            if flav not in D: D[flav] = []
+            func = diff.get_D(Zgrid,Mgrid,Q2*np.ones(L),flav,evolve=True)
+
+            num = Mgrid*func
+            den = func
+
+            num = np.reshape(num, shape).T
+            den = np.reshape(den, shape).T
+
+            num = np.sum(wg*num,axis=1)*Mjac/Mbin
+            den = np.sum(wg*den,axis=1)*Mjac/Mbin
+
+            result = num/den
+
+            D[flav].append(result)
+
+        cnt+=1
+
+   
+
+    print() 
+    checkdir('%s/data'%wdir)
+
+    filename='%s/data/diff-Mh-given-z-cut-Q2=%3.5f.dat'%(wdir,Q2)
+
+    save({'Z':Z,'Mmin':Mmin,'Mmax':Mmax,'Q2':Q2,'D':D},filename)
+    print ('Saving data to %s'%filename)
+
+def gen_D_z_given_Mh_cut(wdir,Q2=None,force=False):
+    
+    FLAV=[]
+    FLAV.append('u')
+    FLAV.append('s')
+    FLAV.append('c')
+    FLAV.append('b')
+    FLAV.append('g')
+
+    print('\ngenerating diff expectation (z given Mh) at Q2 = %s from %s'%(Q2,wdir))
+    load_config('%s/input.py'%wdir)
+    istep=core.get_istep()
+    replicas=core.get_replicas(wdir)
+    core.mod_conf(istep,replicas[0]) #--set conf as specified in istep   
+
+    if Q2==None: Q2 = conf['Q20']
+
+    if force==False:
+        if 'diffpippim' not in conf['steps'][istep]['active distributions']:
+            #if 'diffpippim' not in conf['steps'][istep]['passive distributions']:
+            print('diffpippim is not an active or passive distribution')
+            return 
+
+    conf['SofferBound'] = False
+    resman=RESMAN(nworkers=1,parallel=False,datasets=False,load_lhapdf=False)
+    parman=resman.parman
+    parman.order=replicas[0]['order'][istep]
+
+    jar=load('%s/data/jar-%d.dat'%(wdir,istep))
+    replicas=jar['replicas']
+
+    diff=conf['diffpippim']
+    #--setup kinematics
+    NZ,NM = 40,50
+    #--Gaussian quadrature integration for Mh
+    xg, wg = np.polynomial.legendre.leggauss(NZ)
+    Zmin0,Zmax0 = 0.25,1.00
+    Zbin = Zmax0 - Zmin0
+    M=np.linspace(0.28,2.05,NM)
+    shape = (NM,NZ)
+    L = NM*NZ
+
+    alpha, RS = 0.7, 10.58
+    Z = []
+    Zjac = []
+    for i in range(len(M)):
+        Zmin1 = Zmin0
+        Zmin2 = 2*M[i]/alpha/RS
+        Zmin = max(Zmin1, Zmin2)
+        Zmax = Zmax0
+        z = 0.5*(Zmax-Zmin)*xg + 0.5*(Zmax + Zmin)
+        Z.append(z)
+        Zjac.append(0.5*(Zmax - Zmin))
+ 
+    shape = (NM,NZ)
+    L = NM*NZ
+
+    Mgrid = np.reshape(np.repeat(M, NZ), (shape))
+    Zgrid = np.array(Z)
+
+    Zgrid = Zgrid.flatten()
+    Mgrid = Mgrid.flatten()
+
+    D = {}
+
+    cnt = 0
+    for par in replicas:
+        #if cnt>5: continue
+        core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        lprint('%d/%d'%(cnt+1,len(replicas)))
+
+        parman.set_new_params(par,initial=True)
+
+        for flav in FLAV:
+            if flav not in D: D[flav] = []
+            func = diff.get_D(Zgrid,Mgrid,Q2*np.ones(L),flav,evolve=True)
+
+            num = Zgrid*func
+            den = func
+
+
+            num = np.reshape(num, shape)
+            den = np.reshape(den, shape)
+
+            num = np.sum(wg*num,axis=1)*Zjac/Zbin
+            den = np.sum(wg*den,axis=1)*Zjac/Zbin
+
+            result = num/den
+
+            D[flav].append(result)
+
+        cnt+=1
+
+   
+
+    print() 
+    checkdir('%s/data'%wdir)
+
+    filename='%s/data/diff-z-given-Mh-cut-Q2=%3.5f.dat'%(wdir,Q2)
+
+    save({'M':M,'Zmin':Zmin,'Zmax':Zmax,'Q2':Q2,'D':D},filename)
+    print ('Saving data to %s'%filename)
 
 
 
@@ -966,7 +1427,7 @@ def gen_D_evolution(wdir,z=0.4,M=0.5):
 
     cnt=0
     for par in replicas:
-        core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])
         cnt+=1
         lprint('%d/%d'%(cnt,len(replicas)))
 
@@ -1130,7 +1591,7 @@ def gen_H_evolution(wdir,z=0.4,M=0.5):
 
     cnt=0
     for par in replicas:
-        core.mod_conf(istep,core.get_replicas(wdir)[cnt])
+        #core.mod_conf(istep,core.get_replicas(wdir)[cnt])
         cnt+=1
         lprint('%d/%d'%(cnt,len(replicas)))
 
@@ -1250,6 +1711,305 @@ def plot_H_evolution(wdir,z=0.4,M=0.5,mode=0):
     print ('Saving figure to %s'%filename)
 
 
+
+#--test
+def test(wdir,Q2=None):
+
+    from qcdlib import core as core2
+    from fitlib.resman import RESMAN
+    load_config('%s/input.py'%wdir)
+    istep=core.get_istep()
+    if Q2==None: Q2 = conf['Q20']
+
+    conf['SofferBound']  = False
+    conf['CollinsBound'] = False
+    conf['SiversBound']  = False
+    res = RESMAN(datasets=False,load_lhapdf=False)
+
+    #--fixed zhh values
+    Zfixed = [0.25,0.45,0.65]
+
+    NMhh = 30
+    Mhh = np.linspace(0.28,2,NMhh)
+    Z   = np.array([0.3])
+    Q2hh  = Q2*np.ones(NMhh)
+
+    ng_xi = 80
+    xg_xi, wg_xi = np.polynomial.legendre.leggauss(ng_xi)
+
+    INTEGRAL = {}
+    for zhh in Zfixed:
+        INTEGRAL[zhh] = {}
+        #--zhathh integral
+        ng_zhathh = 100
+        xg_zhathh, wg_zhathh = np.polynomial.legendre.leggauss(ng_zhathh)
+        zhathhmax = 0.5*zhh
+        zhathhmin = -0.5*zhh
+        ZHATHH = 0.5*(zhathhmax - zhathhmin)*xg_zhathh + 0.5*(zhathhmax + zhathhmin)
+        jac_zhathh = 0.5*(zhathhmax - zhathhmin)
+
+        #--enforce z1h, z2h > 0
+        z1h = 0.5*(zhh + 2*ZHATHH)
+        z2h = 0.5*(zhh - 2*ZHATHH)
+
+
+        #--xi integral
+        ximax = 1 - z2h
+        ximin = z1h
+        XI  = 0.5*np.einsum('z,x->zx',ximax-ximin,xg_xi) + 0.5*np.einsum('z,x->zx',ximax + ximin,np.ones(len(xg_xi)))
+        jac_xi = 0.5*(ximax-ximin)
+
+        shape = (ng_zhathh, ng_xi)
+
+        eval1 = np.einsum('z,zx->zx',z1h,1/XI).flatten()
+        eval2 = np.einsum('z,zx->zx',z2h,1/(1-XI)).flatten()
+
+
+        CF = 4/3
+        factor = CF*(1 + XI**2)/(1 - XI)/XI/(1 - XI)
+
+        Q2h   = Q2*np.ones(len(eval1))
+
+        #--first term
+        ffpi1 = conf['ffpi'].get_C(eval1,Q2h)[1:] #--no gluon
+        ffpi2 = core2.charge_conj(conf['ffpi'].get_C(eval2,Q2h))[0]  #--gluon only
+
+        ffpi1 = ffpi1.reshape((ffpi1.shape[0],*shape)) #--has shape (10,ng_zhathh,ng_xi)
+        ffpi2 = ffpi2.reshape(shape)                   #--has shape (ng_zhathh,ng_xi)
+
+        integrand = np.einsum('zx,fzx,zx->fzx',factor,ffpi1,ffpi2)
+        #--integrate over xi and zhathh
+        integral = np.einsum('z,x,z,fzx->f',wg_zhathh,wg_xi,jac_xi,integrand)*jac_zhathh
+
+        #--second term
+        ffpi1 = conf['ffpi'].get_C(eval1,Q2h)[0] #--gluon only
+        ffpi2 = core2.charge_conj(conf['ffpi'].get_C(eval2,Q2h))[1:]  #--no gluon
+
+        ffpi1 = ffpi1.reshape(shape)
+        ffpi2 = ffpi2.reshape((ffpi2.shape[0],*shape))
+
+        integrand = np.einsum('zx,zx,fzx->fzx',factor,ffpi1,ffpi2)
+        #--integrate over xi and zhathh
+        integral += np.einsum('z,x,z,fzx->f',wg_zhathh,wg_xi,jac_xi,integrand)*jac_zhathh
+
+        #--overall factor
+        aS = np.array([conf['alphaS'].get_alphaS(q2) for q2 in Q2hh])
+        F = aS/2/np.pi/Mhh**2
+
+        integral = np.einsum('m,f->fm',F,integral)
+
+        INTEGRAL[zhh]['u']  = integral[0]
+        INTEGRAL[zhh]['ub'] = integral[1]
+        INTEGRAL[zhh]['d']  = integral[2]
+        INTEGRAL[zhh]['db'] = integral[3]
+        INTEGRAL[zhh]['s']  = integral[4]
+        INTEGRAL[zhh]['sb'] = integral[5]
+        INTEGRAL[zhh]['c']  = integral[6]
+        INTEGRAL[zhh]['cb'] = integral[7]
+        INTEGRAL[zhh]['b']  = integral[8]
+        INTEGRAL[zhh]['bb'] = integral[9]
+
+    nrows,ncols=2,3
+    N = nrows*ncols
+    fig = py.figure(figsize=(ncols*6,nrows*5))
+    ax11 = py.subplot(nrows,ncols,1)
+    ax12 = py.subplot(nrows,ncols,2)
+    ax13 = py.subplot(nrows,ncols,3)
+    ax21 = py.subplot(nrows,ncols,4)
+    ax22 = py.subplot(nrows,ncols,5)
+    ax23 = py.subplot(nrows,ncols,6)
+
+    hand = {}
+    thy  = {}
+
+
+    if 'diffpippim' not in conf['steps'][istep]['active distributions']:
+          if 'diffpippim' not in conf['steps'][istep]['passive distributions']:
+              print('diffpippim is not an active or passive distribution')
+              return 
+
+
+    diff = conf['diffpippim']
+
+    M0 = diff.M0['u']
+
+    #--load data if it exists
+    filename='%s/data/diff-Q2=%3.5f.dat'%(wdir,Q2)
+    try:
+        data=load(filename)
+    #--generate data and then load it if it does not exist
+    except:
+        gen_D(wdir,Q2)
+        data=load(filename)
+    
+    replicas=core.get_replicas(wdir)
+    cluster,colors,nc,cluster_order = classifier.get_clusters(wdir,istep,kc) 
+    best_cluster=cluster_order[0]
+
+
+    N = 100
+    M = np.linspace(0.28,2.05,N)
+
+    D     = data['D']
+    Zgrid = data['Zgrid']
+    Mgrid = data['Mgrid']
+
+    for flav in D:
+        diff = D[flav]
+        if flav=='u': color = 'purple'
+        if flav=='s': color = 'green'
+        if flav=='c': color = 'orange'
+        if flav=='b': color = 'pink'
+        if flav=='g': continue#color = 'blue'
+
+        #if flav!='b': alpha = 0.0
+        #else: alpha = 0.3
+
+        #--plot with z fixed
+        for i in range(len(Zfixed)):
+            if i == 0: ax = ax11
+            if i == 1: ax = ax12
+            if i == 2: ax = ax13
+            zfixed = Zfixed[i]*np.ones(N)
+
+            mean = np.mean(diff,axis=0)
+            std  = np.std (diff,axis=0)
+            mean = griddata((Mgrid,Zgrid),mean,(M,zfixed),fill_value=0,method='cubic',rescale=True)
+            std  = griddata((Mgrid,Zgrid),std ,(M,zfixed),fill_value=0,method='cubic',rescale=True)
+            hand[flav]  = ax.fill_between(M,(mean-std),(mean+std),color=color,alpha=0.8,zorder=1)
+
+            ax.plot(Mhh,INTEGRAL[Zfixed[i]][flav],color=color,ls=':')
+
+    ##########################
+    #--SET UP PLOT
+    ##########################
+
+    for ax in [ax11,ax12,ax13]:
+
+          ax.tick_params(axis='both', which='major', top=True, right=True, direction='in',labelsize=30,length=8)
+          ax.tick_params(axis='both', which='minor', top=True, right=True, direction='in',labelsize=30,length=4)
+
+          minorLocator = MultipleLocator(0.1)
+          ax.xaxis.set_minor_locator(minorLocator)
+          minorLocator = MultipleLocator(1.0)
+          #ax.yaxis.set_minor_locator(minorLocator)
+
+          ax.set_xlabel(r'\boldmath$M_h~[{\rm GeV}]$',size=25)
+          ax.axhline(0,0,1,color='black',alpha=1.0)
+
+
+    ax11.set_xlim(1.0,1.3)
+    ax11.set_xticks([1.1,1.2])
+
+    ax12.set_xlim(1.0,2.0)
+    ax12.set_xticks([1.2,1.4,1.6,1.8])
+
+    ax13.set_xlim(1.0,2.0)
+    ax13.set_xticks([1.2,1.4,1.6,1.8])
+
+
+    for ax in [ax21,ax22,ax23]:
+
+          ax.tick_params(axis='both', which='major', top=True, right=True, direction='in',labelsize=30,length=8)
+          ax.tick_params(axis='both', which='minor', top=True, right=True, direction='in',labelsize=30,length=4)
+
+          minorLocator = MultipleLocator(0.1)
+          ax.xaxis.set_minor_locator(minorLocator)
+
+          ax.set_xlabel(r'\boldmath$z$',size=25)
+          ax.axhline(0,0,1,color='black',alpha=1.0)
+
+
+    #--plot grid points
+    #for m in M0:
+    #    for ax in [ax11,ax12,ax13]:
+    #        ax.axvline(m,0,1,alpha=0.1,ls='--',color='black')
+
+    ax11.set_ylabel(r'\boldmath$D_1^q(z,M_h) [{\rm GeV}^{-1}]$',size=25)
+    ax21.set_ylabel(r'\boldmath$D_1^q(z,M_h) [{\rm GeV}^{-1}]$',size=25)
+
+    #ax12.tick_params(labelleft=False)
+    #ax13.tick_params(labelleft=False)
+    #ax22.tick_params(labelleft=False)
+    #ax23.tick_params(labelleft=False)
+
+    ax11.set_ylim(-1.0,5.0)
+    ax12.set_ylim(-1.0,3.1)
+    ax13.set_ylim(-0.5,1.3)
+    ax21.set_ylim(-1.0,5.0)
+    ax22.set_ylim(-0.5,2.5)
+    ax23.set_ylim(-0.5,0.3)
+
+    #ax11.set_yticks([0,2,4,6,8,10])
+    #ax12.set_yticks([0,2,4,6,8,10])
+    #ax13.set_yticks([0,2,4,6,8,10])
+    #ax21.set_yticks([0,2,4,6,8,10])
+    #ax22.set_yticks([0,2,4,6,8,10])
+    #ax23.set_yticks([0,2,4,6,8,10])
+
+    minorLocator = MultipleLocator(0.25)
+    ax11.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.25)
+    ax12.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.25)
+    ax13.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.25)
+    ax21.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.25)
+    ax22.yaxis.set_minor_locator(minorLocator)
+    minorLocator = MultipleLocator(0.10)
+    ax23.yaxis.set_minor_locator(minorLocator)
+
+
+
+
+    ax22.text(0.35,0.75,r'\boldmath$Q^2=%s~{\rm GeV}^2$'%Q2, transform=ax22.transAxes,size=20)
+
+    ax11.text(0.40,0.85,r'$z=0.25$', transform=ax11.transAxes,size=20)
+    ax12.text(0.40,0.85,r'$z=0.45$', transform=ax12.transAxes,size=20)
+    ax13.text(0.40,0.85,r'$z=0.65$', transform=ax13.transAxes,size=20)
+
+
+    handles = []
+    handles.append(hand['u'])
+    handles.append(hand['s'])
+    handles.append(hand['c'])
+
+    labels = []
+    labels.append(r'\boldmath$u$')
+    labels.append(r'\boldmath$s$')
+    labels.append(r'\boldmath$c$')
+
+    ax11.legend(handles,labels,loc='upper right',fontsize=30,frameon=0,handletextpad=0.3,handlelength=0.9,ncol=1,columnspacing=1.0)
+
+    handles = []
+    handles.append(hand['b'])
+    #handles.append(hand['g'])
+
+    labels = []
+    labels.append(r'\boldmath$b$')
+    #labels.append(r'\boldmath$g$')
+
+    ax12.legend(handles,labels,loc='upper right',fontsize=30,frameon=0,handletextpad=0.3,handlelength=0.9,ncol=1,columnspacing=1.0)
+
+
+    py.tight_layout()
+    py.subplots_adjust(hspace=0.3,wspace=0.2)
+
+    filename = '%s/gallery/test-Q2=%3.5f'%(wdir,Q2)
+
+    filename+='.png'
+    ax11.set_rasterized(True)
+    ax12.set_rasterized(True)
+    ax13.set_rasterized(True)
+    ax21.set_rasterized(True)
+    ax22.set_rasterized(True)
+    ax23.set_rasterized(True)
+
+    checkdir('%s/gallery'%wdir)
+    py.savefig(filename)
+    py.clf()
+    print ('Saving figure to %s'%filename)
 
 
 

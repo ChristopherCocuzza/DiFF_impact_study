@@ -11,10 +11,10 @@ from tools.randomstr import id_generator
 from tools.tools import checkdir,load
 
 #--user dependent paths
-user    ='ccocuzza'
+user    ='yorgosaw'
 path    ='/work/JAM/'
-fitpack ='/w/jam-sciwork18/ccocuzza/Diffpack'
-#fitpack ='%s/ccocuzza/jam3d'%path
+fitpack ='/w/jam-sciwork18/yorgosaw/Diffpack'
+#fitpack ='%s/yorgosaw/jam3d'%path
 wdir    =os.getcwd()
 #--get python version
 version = sys.version[0]
@@ -28,11 +28,11 @@ template="""#!/bin/csh
 #SBATCH --partition=production
 #SBATCH --cpus-per-task <cpu>
 #SBATCH --mem=<mem>G
-#SBATCH --time=90:00:00
+#SBATCH --time=70:00:00
 #SBATCH --constraint=general
 #SBATCH --job-name="<name>"
-#SBATCH --output=/farm_out/ccocuzza/<analysis>/<directory>/out/<name>.out
-#SBATCH --error=/farm_out/ccocuzza/<analysis>/<directory>/err/<name>.err
+#SBATCH --output=/farm_out/yorgosaw/<analysis>/<directory>/out/<name>.out
+#SBATCH --error=/farm_out/yorgosaw/<analysis>/<directory>/err/<name>.err
 
 setenv DIFFPACK <fitpack>
 apptainer exec --bind /w/jam-sciwork18/ /u/scigroup/scicomp/jupyterhub/theory/theory-notebook.sif python <fitpack>/fitlib/maxlike.py -n <cpu> -v <verbose> <input> -msrh "mv <<fname>> <wdir>/<directory>/msr/" <prior>

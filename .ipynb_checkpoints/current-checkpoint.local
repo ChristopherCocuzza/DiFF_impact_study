@@ -1,0 +1,8 @@
+#!/bin/csh
+#SBATCH --job-name="jam-IT9BEZ9LCO"
+#SBATCH --output=/w/jam-sciwork18/yorgosaw/DiFF_impact_study/results/out/jam-IT9BEZ9LCO.out
+#SBATCH --error=/w/jam-sciwork18/yorgosaw/DiFF_impact_study/results/out/jam-IT9BEZ9LCO.err
+
+export DIFFPACK=/work/JAM//yorgosaw/Diffpack
+/work/JAM//apps/anaconda3/bin/python  /work/JAM//yorgosaw/Diffpack/fitlib/maxlike.py -n 1 -v 1 test.py -msrh "mv <<fname>> /w/jam-sciwork18/yorgosaw/DiFF_impact_study/results/msr/"   -p /w/jam-sciwork18/yorgosaw/DiFF_impact_study/baseline/msr-inspected/03MAPEYJ8J88.msr
+

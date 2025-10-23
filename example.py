@@ -20,56 +20,6 @@ conf['Q20']   = 1
 
 conf['datasets']={}
 
-#--lepton-lepton reactions
-
-##--SIA dihadron (pi+,pi-)
-conf['datasets']['dihadron_sia']={}
-conf['datasets']['dihadron_sia']['filters']=[]
-#--filters for single pion pair
-#--filter out points near kinematic limit
-conf['datasets']['dihadron_sia']['filters'].append("gamma<0.7")
-conf['datasets']['dihadron_sia']['filters'].append("gamma_belle<0.7")
-#--filter out Kaon peak
-conf['datasets']['dihadron_sia']['filters'].append("M>0.495 or M<0.485")
-#--filter out D0 peak
-conf['datasets']['dihadron_sia']['filters'].append("M>1.875 or M<1.865")
-conf['datasets']['dihadron_sia']['filters'].append("M<2.00")
-#--filter low z
-conf['datasets']['dihadron_sia']['filters'].append("z>0.25")
-#--filters for double pion pair
-conf['datasets']['dihadron_sia']['filters'].append("gamma1<0.7")
-conf['datasets']['dihadron_sia']['filters'].append("gamma2<0.7")
-conf['datasets']['dihadron_sia']['filters'].append("M1>0.495 or M1<0.485")
-conf['datasets']['dihadron_sia']['filters'].append("M2>0.495 or M2<0.485")
-conf['datasets']['dihadron_sia']['filters'].append("M1>1.875 or M1<1.865")
-conf['datasets']['dihadron_sia']['filters'].append("M2>1.875 or M2<1.865")
-conf['datasets']['dihadron_sia']['filters'].append("z1>0.25")
-conf['datasets']['dihadron_sia']['filters'].append("z2>0.25")
-conf['datasets']['dihadron_sia']['filters'].append("M1<2.00")
-conf['datasets']['dihadron_sia']['filters'].append("M2<2.00")
-conf['datasets']['dihadron_sia']['xlsx']={}
-conf['datasets']['dihadron_sia']['xlsx'][1000]='dihadron_sia/expdata/1000.xlsx'  # BELLE SIA unpolarized
-conf['datasets']['dihadron_sia']['xlsx'][103] ='dihadron_sia/pythia/103.xlsx'    # PYTHIA s/tot, RS = 10.58
-conf['datasets']['dihadron_sia']['xlsx'][104] ='dihadron_sia/pythia/104.xlsx'    # PYTHIA c/tot, RS = 10.58
-conf['datasets']['dihadron_sia']['xlsx'][203] ='dihadron_sia/pythia/203.xlsx'    # PYTHIA s/tot, RS = 30.73 
-conf['datasets']['dihadron_sia']['xlsx'][204] ='dihadron_sia/pythia/204.xlsx'    # PYTHIA c/tot, RS = 30.73 
-conf['datasets']['dihadron_sia']['xlsx'][205] ='dihadron_sia/pythia/205.xlsx'    # PYTHIA b/tot, RS = 30.73 
-conf['datasets']['dihadron_sia']['xlsx'][303] ='dihadron_sia/pythia/303.xlsx'    # PYTHIA s/tot, RS = 50.88 
-conf['datasets']['dihadron_sia']['xlsx'][304] ='dihadron_sia/pythia/304.xlsx'    # PYTHIA c/tot, RS = 50.88 
-conf['datasets']['dihadron_sia']['xlsx'][305] ='dihadron_sia/pythia/305.xlsx'    # PYTHIA b/tot, RS = 50.88 
-conf['datasets']['dihadron_sia']['xlsx'][403] ='dihadron_sia/pythia/403.xlsx'    # PYTHIA s/tot, RS = 71.04 
-conf['datasets']['dihadron_sia']['xlsx'][404] ='dihadron_sia/pythia/404.xlsx'    # PYTHIA c/tot, RS = 71.04 
-conf['datasets']['dihadron_sia']['xlsx'][405] ='dihadron_sia/pythia/405.xlsx'    # PYTHIA b/tot, RS = 71.04 
-conf['datasets']['dihadron_sia']['xlsx'][503] ='dihadron_sia/pythia/503.xlsx'    # PYTHIA s/tot, RS = 91.19 
-conf['datasets']['dihadron_sia']['xlsx'][504] ='dihadron_sia/pythia/504.xlsx'    # PYTHIA c/tot, RS = 91.19 
-conf['datasets']['dihadron_sia']['xlsx'][505] ='dihadron_sia/pythia/505.xlsx'    # PYTHIA b/tot, RS = 91.19 
-#-----------------------------------------------------------------------------------------------------------------------
-conf['datasets']['dihadron_sia']['xlsx'][2000]='dihadron_sia/expdata/2000.xlsx'  # BELLE SIA transverse, binned in z1, M1
-conf['datasets']['dihadron_sia']['xlsx'][2001]='dihadron_sia/expdata/2001.xlsx'  # BELLE SIA transverse, binned in M1, M2
-conf['datasets']['dihadron_sia']['xlsx'][2002]='dihadron_sia/expdata/2002.xlsx'  # BELLE SIA transverse, binned in z1, z2
-#-----------------------------------------------------------------------------------------------------------------------
-conf['datasets']['dihadron_sia']['norm']={}
-conf['datasets']['dihadron_sia']['norm'][1000]={'value':    1.00000e+00,'fixed':False,'min':0.95,'max':1.05}
 
 
 ##--SIDIS dihadron (pi+,pi-)

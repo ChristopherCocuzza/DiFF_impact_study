@@ -10,23 +10,28 @@ from tools.randomstr import id_generator
 from tools.tools import checkdir, load
 
 #--get python version
-version = int(sys.version[0])
-
-#--user dependent paths
-user    ='ccocuzza'
-path    ='/work/JAM/'
-fitpack ='%s/%s/Diffpack'%(path,user)
+user    ='yorgosaw'
+path    ='/w/jam-sciwork24/'
+fitpack ='/w/jam-sciwork24/%s/Diffpack'%user
 wdir    =os.getcwd()
+#--get python version
+version = int(sys.version[0])
 python  ='%s/apps/anaconda%s/bin/python'%(path,version)
 
-template="""#!/bin/csh
+
+template="""#!/bin/bash
+#SBATCH --cpus-per-task 1
+#SBATCH --mem=1G
+#SBATCH --time=02:00:00
+#SBATCH --constraint=general
+#SBATCH --account=jam
+#SBATCH --nodes 1
+#SBATCH --partition=production
 #SBATCH --job-name="<name>"
 #SBATCH --output=<wdir>/<directory>/out/<name>.out
 #SBATCH --error=<wdir>/<directory>/out/<name>.err
 
-export DIFFPACK=<fitpack>
-<python>  <fitpack>/fitlib/maxlike.py -n 1 -v <verbose> <input> -msrh "mv <<fname>> <wdir>/<directory>/msr/"   <prior>
-
+python  <fitpack>/fitlib/maxlike.py -n 1 -v <verbose> <input> -wdir <wdir>/<directory> <prior>
 """
 
 template=template.replace('<python>',python)

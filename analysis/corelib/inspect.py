@@ -11,12 +11,17 @@ matplotlib.use('Agg')
 matplotlib.rc('text',usetex=True)
 import pylab as py
 
+import copy
+
 #--from fitlib
 from fitlib.resman import RESMAN
+from analysis.corelib import core
 
 #--from tools
 from tools.tools     import load,save,checkdir,lprint
 from tools.config    import conf,load_config
+
+
 
 def get_msr_inspected(wdir,limit=3):
 
@@ -44,7 +49,8 @@ def get_msr_inspected(wdir,limit=3):
         if 'exp' not in FILT:   FILT['exp']   = []
         if 'par' not in FILT:   FILT['par']   = []
         if 'value' not in FILT: FILT['value'] = []
-    else:              FILT={_:[] for _ in ['exp','par','value']}
+        if 'SB' not in FILT:    FILT['SB']    = []
+    else:              FILT={_:[] for _ in ['exp','par','value','SB']}
 
     if len(FILT['exp']) > 0:
         for filt in FILT['exp']:
@@ -55,13 +61,18 @@ def get_msr_inspected(wdir,limit=3):
     if len(FILT['value']) > 0:
         for filt in FILT['value']:
             print('Filtering %s %s %s %s at x = %s, Q2 = %s'%(filt[0],filt[1],filt[2],filt[3],filt[4],filt[5]))
-
     replicas=sorted(os.listdir('%s/msr'%wdir))
-  
     if len(FILT['value']) > 0:
         resman = RESMAN(parallel=False,datasets=False)
         parman = resman.parman
-
+    if len(FILT['SB']) > 0:
+        replica=load('%s/msr/%s'%(wdir,replicas[0]))
+        istep=sorted(replica['params'].keys())[-1]
+        core.mod_conf(istep,replica)
+        resman = RESMAN(parallel=False,datasets=True)
+        parman=resman.parman
+        filt = FILT['SB'][0]
+        print('Filtering SofferBound chi2 > %s'%filt)
     #--remove directory if it exists, then recreate it
     try:    
         shutil.rmtree('%s/msr-inspected'%wdir)
@@ -69,13 +80,22 @@ def get_msr_inspected(wdir,limit=3):
     except: checkdir('%s/msr-inspected'%wdir)
 
     X=[]
+    cnt=0
     for i in range(len(replicas)):
         lprint('progress: %d/%d'%(i+1,len(replicas)))
         replica=load('%s/msr/%s'%(wdir,replicas[i]))
+
+        # replicas_names = sorted(os.listdir('%s/msr'%wdir))
+        # wdir2 = './resultsc-tpdf-0'
+        # replicas2_insp = sorted(os.listdir('%s/msr-inspected'%wdir2))
+        # replica_name = replicas_names[i]
+        # flag = replica_name not in replicas2_insp
+        
         istep=sorted(replica['params'].keys())[-1] #--pick last step
         order = replica['order'][istep]
         params = replica['params'][istep]
         flag = False
+        
         #--filter based on parameters
         for filt in FILT['par']:
             dist, par, _, lim = filt[0],filt[1],filt[2],filt[3]
@@ -109,6 +129,15 @@ def get_msr_inspected(wdir,limit=3):
                 flag = filter_values(resman,parman,params,order,filt)
                 if flag: break
         if flag: continue
+        if len(FILT['SB'])>0:
+            parman.par=copy.copy(replica['params'][istep])
+            SBchi2 = resman.get_SB_chi2(parman.par)
+            print('')
+            print(SBchi2)
+            filt = FILT['SB']
+            if SBchi2 > filt:
+                flag = True
+        if flag: continue
         if limit==None:
             X.append(chi2/npts-1)
             cmd=['cp']
@@ -123,6 +152,7 @@ def get_msr_inspected(wdir,limit=3):
             p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
 
     print()
+    print(cnt)
     print('original  num. samples :%d'%len(replicas))
     print('inspected num. samples :%d'%len(X))
 

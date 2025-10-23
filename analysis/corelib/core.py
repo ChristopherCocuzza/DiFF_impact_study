@@ -87,9 +87,11 @@ def get_replicas(wdir,mod_conf=None):
     """
     load the msr files
     """
+    # print('replicas were changed to non-inspected in core.get_replicas and in core.get_replicas_names')
     replicas=sorted(os.listdir('%s/msr-inspected'%wdir))
     replicas=[load('%s/msr-inspected/%s'%(wdir,_)) for _ in replicas]
-
+    # replicas=sorted(os.listdir('%s/msr'%wdir))
+    # replicas=[load('%s/msr/%s'%(wdir,_)) for _ in replicas]
     #--update order with passive parameters from prior steps
     if mod_conf == None:
         load_config('%s/input.py'%wdir)
@@ -131,6 +133,7 @@ def get_replicas(wdir,mod_conf=None):
 
 def get_replicas_names(wdir):
     replicas=sorted(os.listdir('%s/msr-inspected'%wdir))
+    # replicas=sorted(os.listdir('%s/msr'%wdir))
     return replicas
 
 def get_istep():

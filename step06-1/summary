@@ -1,0 +1,65 @@
+JAM FITTER
+count = 341
+elapsed time(mins)=36.952624
+shifts  = 1
+npts    = 994
+chi2    = 385.754175
+rchi2   = 0.318920
+nchi2   = 1.246390
+chi2tot = 387.319485
+dchi2(iter)  = 0.000000
+dchi2(local) = -inf
+
+reaction: dihadron_sidis; Q20: 1
+filters: M>0.495 or M<0.485
+filters: M>1.875 or M<1.865
+filters: M<2.00
+filters: z>0.25
+    idx tar                  col  npts       chi2  chi2/npts      rchi2      nchi2
+   2000   p               HERMES     4      12.40       3.10       0.07       0.20
+   2001   p               HERMES     4       1.97       0.49       0.04       0.20
+   2002   p               HERMES     4       7.72       1.93       0.21       0.20
+   2100   p              COMPASS     9      13.14       1.46       0.00       0.03
+   2101   p              COMPASS    10      15.21       1.52       0.00       0.03
+   2102   p              COMPASS     7      16.83       2.40       0.00       0.03
+   2110   d              COMPASS     9      21.29       2.37       0.00       0.00
+   2111   d              COMPASS    10      24.31       2.43       0.00       0.00
+   2112   d              COMPASS     7      17.67       2.52       0.00       0.00
+reaction: dihadron_pp; Q20: 1
+filters: M>0.495 or M<0.485
+filters: M>1.875 or M<1.865
+filters: M<2.00
+filters: z>0.25
+    idx tar                  col  npts       chi2  chi2/npts      rchi2      nchi2
+   2100  pp                 STAR     5      10.81       2.16       0.00       0.18
+   2101  pp                 STAR     5       4.67       0.93       0.00       0.18
+   2102  pp                 STAR     5      12.92       2.58       0.00       0.18
+   2103  pp                 STAR     5       3.04       0.61       0.00       0.18
+   2104  pp                 STAR     4       6.21       1.55       0.00       0.18
+   3001  pp                 STAR    35      57.53       1.64       0.00       0.82
+   3002  pp                 STAR    32      68.97       2.16       0.00       0.82
+   3003  pp                 STAR    32      67.94       2.12       0.00       0.82
+   3004  pp                 STAR     7      13.04       1.86       0.00       0.82
+chi2 from Soffer Bound: 0.00231
+chi2 from D1 positivity: 2.35186
+chi2 from H1 positivity: 7.72803
+1       tpdf        dv N  -4.45088e-02
+2       tpdf        dv a   1.00113e-01
+3       tpdf        dv b   1.85363e+01
+4       tpdf        dv c  -9.73538e+00
+5       tpdf        dv d   1.72329e+01
+6       tpdf        ub N   1.48837e-01
+7       tpdf        ub a   1.09975e-01
+8       tpdf        ub b   1.07067e+01
+9       tpdf        ub c   4.15998e+00
+10       tpdf        ub d  -1.02814e+01
+11       tpdf        uv N   4.71142e-01
+12       tpdf        uv a   2.10359e-01
+13       tpdf        uv b   7.60449e+00
+14       tpdf        uv c  -1.11138e+01
+15       tpdf        uv d  -7.63941e+00
+16       norm dihadron_sidis       2000  9.63330e-01
+17       norm dihadron_sidis       2100  9.96070e-01
+18       norm dihadron_sidis       2110  1.00255e+00
+19       norm dihadron_pp       2100  9.79418e-01
+20       norm dihadron_pp       3001  1.04083e+00
